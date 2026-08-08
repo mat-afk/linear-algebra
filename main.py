@@ -1,4 +1,9 @@
-from vector import *
+from field import R
+from vector import Vector
 
-u = Vector[str, int]({"A", "B"}, {"A": 1, "C": 2})
-print(u["A"])
+
+def vector(elements: set[float]) -> Vector[int, float]:
+    return Vector(R, {i: element for i, element in zip(range(len(elements)), elements)})
+
+u = vector({2, 3, 4, 5})
+print(u)
