@@ -1,4 +1,5 @@
 from vector import vector
 
-u = vector(2, 3, 4, 5)
-print(-u)
+u = vector(1, 2)
+v = vector(2, 1)
+print(u.dot(v))

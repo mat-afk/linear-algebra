@@ -49,6 +49,17 @@ class Vector(AbstractVector[int, T]):
             {i: self.ring.multiplication(scalar, self(i)) for i in range(len(self.function.domain))}
         )
 
+    def dot(self, other: Vector[T]) -> T:
+        self.__assert_same_ring(other)
+
+        sum = self.ring.zero()
+
+        for i in range(len(self.function.domain)):
+            p = self.ring.multiplication(self(i), other(i))
+            sum = self.ring.addition(sum, p)
+
+        return sum
+
     def __assert_same_ring(self, other: AbstractVector[int, T]) -> None:
         if self.ring is not other.ring:
             raise ValueError()
