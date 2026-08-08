@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import TypeVar
+from typing import Type, TypeVar
 
 from ring import Ring
 
@@ -25,5 +25,14 @@ class Reals(Field[float]):
     def opposite(self, x: float) -> float: return -x
     def inverse(self, x: float) -> float: return 1 / x
 
+class Galois2(Field[int]):
+    def zero(self) -> int: return 0
+    def one(self) -> int: return 1
+    def addition(self, x: int, y: int) -> int: return x ^ y
+    def multiplication(self, x: int, y: int) -> int: return x & y
+    def opposite(self, x: int) -> int: return x
+    def inverse(self, x: int) -> int: return 1
+
 
 R = Reals()
+GF2 = Galois2()
