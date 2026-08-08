@@ -1,44 +1,61 @@
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-from typing import Generic, TypeVar
+from collections.abc import Mapping
+from typing import TypeVar
 
+from abstract_vector import AbstractVector
+from field import R
 from function import Function
 from ring import Ring
 
-I = TypeVar("I")
-R = TypeVar("R")
+T = TypeVar("T")
 
-class Vector(Generic[I, R]):
-    def __init__(self, ring: Ring[R], function: Callable[[I], R] | Mapping[I, R]):
-        self.function = Function[I, R](function, ring.zero())
+class Vector(AbstractVector[int, T]):
+    def __init__(self, ring: Ring[T], function: Mapping[int, T] | tuple[T]):
+        if isinstance(function, tuple):
+            self.function = Function[int, T](dict(enumerate(function)), ring.zero())
+        else:
+            self.function = Function[int, T](function, ring.zero())
         self.ring = ring
 
-    def __call__(self, index: I) -> R:
+    def __call__(self, index: int) -> T:
         return self.function(index)
 
-    def __add__(self, other: Vector[I, R]) -> Vector[I, R]:
+    def __add__(self, other: AbstractVector[int, T]) -> AbstractVector[int, T]:
         self.__assert_same_ring(other)
 
-        return Vector(self.ring, lambda i: self.ring.addition(self(i), other(i)))
+        return Vector(
+            self.ring,
+            {i: self.ring.addition(self(i), other(i)) for i in range(len(self.function.domain))}
+        )
 
-    def __neg__(self) -> Vector[I, R]:
-        return Vector(self.ring, lambda i: self.ring.opposite(self(i)))
+    def __neg__(self) -> AbstractVector[int, T]:
+        return Vector(
+            self.ring,
+            {i: self.ring.opposite(self(i)) for i in range(len(self.function.domain))}
+        )
 
-    def __sub__(self, other: Vector[I, R]) -> Vector[I, R]:
+    def __sub__(self, other: AbstractVector[int, T]) -> AbstractVector[int, T]:
         self.__assert_same_ring(other)
 
-        return Vector(self.ring, lambda i: self.ring.subtraction(self(i), other(i)))
+        return Vector(
+            self.ring,
+            {i: self.ring.subtraction(self(i), other(i)) for i in range(len(self.function.domain))}
+        )
 
-    def __mul__(self, scalar: R) -> Vector[I, R]:
-        return Vector(self.ring, lambda i: self.ring.multiplication(scalar, self(i)))
+    def __mul__(self, scalar: T) -> AbstractVector[int, T]:
+        return Vector(
+            self.ring,
+            {i: self.ring.multiplication(scalar, self(i)) for i in range(len(self.function.domain))}
+        )
 
-    def __rmul__(self, scalar: R) -> Vector[I, R]:
-        return self.__mul__(scalar)
-
-    def __assert_same_ring(self, other: Vector[I, R]) -> None:
+    def __assert_same_ring(self, other: AbstractVector[int, T]) -> None:
         if self.ring is not other.ring:
             raise ValueError()
 
     def __str__(self):
         return f"({', '.join(str(self(i)) for i in self.function.domain)})"
+
+
+def vector(*elements: *tuple[float, ...]) -> Vector[float]:
+    return Vector(R, tuple[float](elements))
