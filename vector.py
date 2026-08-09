@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
+from math import sqrt
 from typing import overload
 
 from ring import Ring
@@ -66,9 +67,6 @@ class Vector[D, F]:
 
         return scalar
 
-    def norm(self) -> F:
-        return self.dot(self)
-
     def _check_compatibility(self, other: Vector[D, F]) -> None:
         if self.ring is not other.ring or self.domain != other.domain:
             raise ValueError("vectors must have the same domain")
@@ -83,3 +81,7 @@ def new_vec[F](ring: Ring[F], *elements: F) -> Vector[int, F]:
 
 def new_vector[D, F](ring: Ring[F], function: Mapping[D, F]) -> Vector[D, F]:
     return Vector(ring, function)
+
+
+def norm[D](vector: Vector[D, float]) -> float:
+    return sqrt(vector.dot(vector))
