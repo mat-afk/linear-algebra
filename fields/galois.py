@@ -1,4 +1,7 @@
+from collections.abc import Mapping
+
 from field import Field
+from vector import Vector, new_vec, new_vector
 
 
 class Zp(Field[int]):
@@ -43,5 +46,14 @@ class Zp(Field[int]):
 
         return pow(x, self.p - 2, self.p)
 
+    def vector[D](self, function: Mapping[D, int]) -> Vector[D, int]:
+        return new_vector(self, function)
+
+    def vec(self, *elements: int) -> Vector[int, int]:
+        return new_vec(self, *elements)
 
 GF2 = Zp(2)
+GALOIS = {2: GF2}
+
+def GF(p: int) -> Zp:
+    return GALOIS[p]

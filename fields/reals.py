@@ -1,10 +1,10 @@
+from collections.abc import Mapping
+
 from field import Field
-from vector import Vector, new_vector
+from vector import Vector, new_vec, new_vector
 
 
 class Reals(Field[float]):
-    underlying_set = float
-
     def zero(self) -> float:
         return 0
 
@@ -27,5 +27,9 @@ class Reals(Field[float]):
 R = Reals()
 
 
-def vector(*elements: float) -> Vector[float]:
-    return new_vector(R, *elements)
+def vec(*elements: float) -> Vector[int, float]:
+    return new_vec(R, *elements)
+
+
+def vector[D](function: Mapping[D, float]) -> Vector[D, float]:
+    return new_vector(R, function)

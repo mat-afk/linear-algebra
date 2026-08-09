@@ -1,5 +1,7 @@
+from collections.abc import Mapping
+
 from ring import Ring
-from vector import Vector, new_vector
+from vector import Vector, new_vec, new_vector
 
 
 class Integers(Ring[int]):
@@ -24,5 +26,9 @@ class Integers(Ring[int]):
 Z = Integers()
 
 
-def vector(*elements: int) -> Vector[int]:
-    return new_vector(Z, *elements)
+def vec(*elements: int) -> Vector[int, int]:
+    return new_vec(Z, *elements)
+
+
+def vector[D](function: Mapping[D, int]) -> Vector[D, int]:
+    return new_vector(Z, function)

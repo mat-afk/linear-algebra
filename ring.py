@@ -5,7 +5,6 @@ T = TypeVar("T")
 
 
 class Ring(ABC, Generic[T]):
-
     @abstractmethod
     def zero(self) -> T: ...
 
@@ -23,3 +22,11 @@ class Ring(ABC, Generic[T]):
 
     def subtraction(self, x: T, y: T) -> T:
         return self.addition(x, self.opposite(y))
+
+    def is_zero(self, x: T) -> bool:
+        return x == self.zero()
+
+
+def assert_same(some: Ring, another: Ring):
+    if some is not another:
+        raise ValueError()

@@ -1,81 +1,85 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
-from typing import TypeVar
+from collections.abc import Callable, Mapping
+from typing import overload
 
-from abstract_vector import AbstractVector
-from function import Function
 from ring import Ring
 
-T = TypeVar("T")
 
-
-class Vector(AbstractVector[int, T]):
-    def __init__(self, ring: Ring[T], function: Mapping[int, T] | tuple[T]):
-        if isinstance(function, tuple):
-            self.function = Function[int, T](dict(enumerate(function)), ring.zero())
-        else:
-            self.function = Function[int, T](function, ring.zero())
+class Vector[D, F]:
+    def __init__(self, ring: Ring[F], function: Mapping[D, F]) -> None:
         self.ring = ring
+        self.function = function
 
-    def __call__(self, index: int) -> T:
-        return self.function(index)
+    @property
+    def domain(self) -> set[D]:
+        return set(self.function.keys())
 
-    def __add__(self, other: AbstractVector[int, T]) -> AbstractVector[int, T]:
-        self.__assert_same_ring(other)
+    def image(self) -> set[F]:
+        return set(self.function.values())
 
-        return Vector(
-            self.ring,
-            {
-                i: self.ring.addition(self(i), other(i))
-                for i in range(len(self.function.domain))
-            },
-        )
+    def build(self, builder: Callable[[D], F]):
+        return Vector(self.ring, {d: builder(d) for d in self.domain})
 
-    def __neg__(self) -> AbstractVector[int, T]:
-        return Vector(
-            self.ring,
-            {i: self.ring.opposite(self(i)) for i in range(len(self.function.domain))},
-        )
+    def __call__(self, pre_image: D) -> F:
+        return self.function[pre_image]
 
-    def __sub__(self, other: AbstractVector[int, T]) -> AbstractVector[int, T]:
-        self.__assert_same_ring(other)
+    def __getitem__(self, pre_image: D) -> F:
+        return self.function[pre_image]
 
-        return Vector(
-            self.ring,
-            {
-                i: self.ring.subtraction(self(i), other(i))
-                for i in range(len(self.function.domain))
-            },
-        )
+    def __add__(self, other: Vector[D, F]) -> Vector[D, F]:
+        self._check_compatibility(other)
 
-    def __mul__(self, scalar: T) -> AbstractVector[int, T]:
-        return Vector(
-            self.ring,
-            {
-                i: self.ring.multiplication(scalar, self(i))
-                for i in range(len(self.function.domain))
-            },
-        )
+        return self.build(lambda d: self.ring.addition(self(d), other(d)))
 
-    def dot(self, other: Vector[T]) -> T:
-        self.__assert_same_ring(other)
+    def __sub__(self, other: Vector[D, F]) -> Vector[D, F]:
+        self._check_compatibility(other)
 
-        sum = self.ring.zero()
+        return self.build(lambda d: self.ring.subtraction(self(d), other(d)))
 
-        for i in range(len(self.function.domain)):
-            p = self.ring.multiplication(self(i), other(i))
-            sum = self.ring.addition(sum, p)
+    def __neg__(self) -> Vector[D, F]:
+        return self.build(lambda d: self.ring.opposite(self(d)))
 
-        return sum
+    @overload
+    def __mul__(self, other: F) -> Vector[D, F]: ...
 
-    def __assert_same_ring(self, other: AbstractVector[int, T]) -> None:
-        if self.ring is not other.ring:
-            raise ValueError()
+    @overload
+    def __mul__(self, other: Vector[D, F]) -> F: ...
+
+    def __mul__(self, other):
+        if isinstance(other, Vector):
+            return self.dot(other)
+
+        return self.build(lambda d: self.ring.multiplication(other, self(d)))
+
+    def __rmul__(self, other: F | Vector[D, F]) -> Vector[D, F] | F:
+        return self.__mul__(other)
+
+    def dot(self, other: Vector[D, F]) -> F:
+        self._check_compatibility(other)
+
+        scalar = self.ring.zero()
+
+        for d in self.domain:
+            p = self.ring.multiplication(self(d), other(d))
+            scalar = self.ring.addition(scalar, p)
+
+        return scalar
+
+    def norm(self) -> F:
+        return self.dot(self)
+
+    def _check_compatibility(self, other: Vector[D, F]) -> None:
+        if self.ring is not other.ring or self.domain != other.domain:
+            raise ValueError("vectors must have the same domain")
 
     def __str__(self):
-        return f"({', '.join(str(self(i)) for i in self.function.domain)})"
+        return f"({', '.join(str(self(d)) for d in self.domain)})"
 
 
-def new_vector[V](ring: Ring[V], *elements: V) -> Vector[V]:
-    return Vector(ring, tuple[V](elements))
+def new_vec[F](ring: Ring[F], *elements: F) -> Vector[int, F]:
+    return Vector(ring, dict(enumerate(elements)))
+
+
+def new_vector[D, F](ring: Ring[F], function: Mapping[D, F]) -> Vector[D, F]:
+    return Vector(ring, function)
