@@ -4,11 +4,11 @@ from collections.abc import Mapping
 from typing import TypeVar
 
 from abstract_vector import AbstractVector
-from field import R
 from function import Function
 from ring import Ring
 
 T = TypeVar("T")
+
 
 class Vector(AbstractVector[int, T]):
     def __init__(self, ring: Ring[T], function: Mapping[int, T] | tuple[T]):
@@ -26,13 +26,16 @@ class Vector(AbstractVector[int, T]):
 
         return Vector(
             self.ring,
-            {i: self.ring.addition(self(i), other(i)) for i in range(len(self.function.domain))}
+            {
+                i: self.ring.addition(self(i), other(i))
+                for i in range(len(self.function.domain))
+            },
         )
 
     def __neg__(self) -> AbstractVector[int, T]:
         return Vector(
             self.ring,
-            {i: self.ring.opposite(self(i)) for i in range(len(self.function.domain))}
+            {i: self.ring.opposite(self(i)) for i in range(len(self.function.domain))},
         )
 
     def __sub__(self, other: AbstractVector[int, T]) -> AbstractVector[int, T]:
@@ -40,13 +43,19 @@ class Vector(AbstractVector[int, T]):
 
         return Vector(
             self.ring,
-            {i: self.ring.subtraction(self(i), other(i)) for i in range(len(self.function.domain))}
+            {
+                i: self.ring.subtraction(self(i), other(i))
+                for i in range(len(self.function.domain))
+            },
         )
 
     def __mul__(self, scalar: T) -> AbstractVector[int, T]:
         return Vector(
             self.ring,
-            {i: self.ring.multiplication(scalar, self(i)) for i in range(len(self.function.domain))}
+            {
+                i: self.ring.multiplication(scalar, self(i))
+                for i in range(len(self.function.domain))
+            },
         )
 
     def dot(self, other: Vector[T]) -> T:
@@ -68,5 +77,5 @@ class Vector(AbstractVector[int, T]):
         return f"({', '.join(str(self(i)) for i in self.function.domain)})"
 
 
-def vector(*elements: *tuple[float, ...]) -> Vector[float]:
-    return Vector(R, tuple[float](elements))
+def new_vector[V](ring: Ring[V], *elements: V) -> Vector[V]:
+    return Vector(ring, tuple[V](elements))

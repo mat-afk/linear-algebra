@@ -3,6 +3,7 @@ from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
+
 class Ring(ABC, Generic[T]):
 
     @abstractmethod
@@ -22,14 +23,3 @@ class Ring(ABC, Generic[T]):
 
     def subtraction(self, x: T, y: T) -> T:
         return self.addition(x, self.opposite(y))
-
-
-class Integers(Ring[int]):
-    def zero(self) -> int: return 0
-    def one(self) -> int: return 1
-    def addition(self, x: int, y: int) -> int: return x + y
-    def multiplication(self, x: int, y: int) -> int: return x * y
-    def opposite(self, x: int) -> int: return -x
-
-
-Z = Integers()

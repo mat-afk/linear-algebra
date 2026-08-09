@@ -1,5 +1,4 @@
-from vector import vector
+from rings import reals
 
-u = vector(1, 2)
-v = vector(2, 1)
-print(u.dot(v))
+u = reals.vector(1, 2, 3)
+print(u.dot(u))
