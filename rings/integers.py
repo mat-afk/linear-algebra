@@ -5,8 +5,6 @@ from vector import Vector, new_vec, new_vector
 
 
 class Integers(Ring[int]):
-    underlying_set = int
-
     def zero(self) -> int:
         return 0
 
