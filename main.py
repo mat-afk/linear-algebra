@@ -1,7 +1,7 @@
-from fields.galois import GF
+from fields.reals import vec
+from vector import parallel
 
-p = GF(2).vec(1, 1, 1, 1, 1)
-k = GF(2).vec(1, 0, 0, 1, 0)
-c = p + k
+u = vec(2, 3)
+v = vec(-4, -6)
 
-print(c)
+print(parallel(u, v))
