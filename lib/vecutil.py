@@ -1,5 +1,5 @@
 # Copyright 2013 Philip N. Klein
-#
+
 from lib.vec import Vec
 
 
