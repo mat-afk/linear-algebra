@@ -1,0 +1,142 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+\usepackage{setspace}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+	Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+	originalidade de seu trabalho e que você se compromete a seguir o
+	código de ética da USP em suas atividades acadêmicas, incluindo esta
+	atividade.}
+
+\medskip
+\textbf{Exercício:} E20 \hfill
+\textbf{Data:} 1 de setembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Usaremos o exercício \textbf{E19} para a demonstração deste; vejamos, então, a resolução dele.
+
+\begin{enumerate}[label=(\roman*)]
+	\item Queremos verificar que, para todo $0 \le i < m$, a i-ésima entrada de $A\bfbeta$ é $\bfalpha_i \cdot \bfbeta$, onde $A = (\alpha_{ij})_{0\leq i<m,\,0\leq j<n}\in\FF^{m\times n}$ é uma matriz $m\times n$ com entradas em $\FF$ e $\bfbeta=(\beta_j)_{0\leq j<n}\in\FF^n$ é um vetor coluna. Considere
+	      \[ \bfalpha_i = (\alpha_{i0}, \alpha_{i1}, \dots, \alpha_{i,m-1}) \]
+	      a i-ésima linha de $A$. Então, pela definição da multiplicação de matriz por vetor, temos
+	      \[ A\bfbeta =
+		      \begin{pmatrix}
+			      \alpha_{0,0}\beta_0 + \alpha_{0,1}\beta_1 + \dots + \alpha_{0,n-1}\beta_{n-1} \\
+			      \alpha_{1,0}\beta_0 + \alpha_{1,1}\beta_1 + \dots + \alpha_{1,n-1}\beta_{n-1} \\
+			      \vdots                                                                        \\
+			      \alpha_{m-1,0}\beta_0 + \alpha_{m-1,1}\beta_1 + \dots + \alpha_{m-1,n-1}\beta_{n-1}
+		      \end{pmatrix}.
+	      \]
+	      Podemos reescrever cada linha como um somatório, isto é,
+	      \[ A\bfbeta =
+		      \begin{pmatrix}
+			      \sum_{j = 0}^{n-1} \alpha_{0,j}\beta_{j} \\
+			      \sum_{j = 0}^{n-1} \alpha_{1,j}\beta_{j} \\
+			      \vdots                                   \\
+			      \sum_{j = 0}^{n-1} \alpha_{m-1,j}\beta_{j}
+		      \end{pmatrix}.
+	      \]
+	      Note que o produto escalar entre $\bfalpha_i$ e $\bfbeta$ é, por definição, exatamente a i-ésima entrada do vetor resultante $A\bfbeta$
+	      \[ (A\bfbeta)_i =  \bfalpha_i \cdot \bfbeta = \sum_{j = 0}^{n-1} \alpha_{i,j}\beta_{j}. \]
+
+	\item Agora, queremos verificar que a combinação linear dos $\bfv_j$ com coeficientes $\alpha_j$ é $M\bfalpha$, isto é,
+	      \[ \sum_{0 \le j < m} \alpha_j\bfv_j = M\bfalpha, \]
+	      sendo $M=(m_{ij})_{0\leq i<r,\,0\leq j<m} \in \FF^{r\times m}$uma matriz $r\times m$ com entradas em $\FF$, $\bfalpha=(\alpha_j)_{0\leq j<m} \in \FF^m$ um vetor coluna e $\bfv_j$ ($0 \le j < m$) as colunas de $M$. Por definição,
+	      \begin{align*}
+		      M\bfalpha & = \begin{pmatrix}
+			                    m_{0, 0}\alpha_0 + m_{0, 1}\alpha_1 + \dots + m_{0, m-1}\alpha_{m-1} \\
+			                    m_{1, 0}\alpha_0 + m_{1, 1}\alpha_1 + \dots + m_{1, m-1}\alpha_{m-1} \\
+			                    \vdots                                                               \\
+			                    m_{r-1, 0}\alpha_0 + m_{r-1, 1}\alpha_1 + \dots + m_{r-1, m-1}\alpha_{m-1}
+		                    \end{pmatrix}                                           \\
+		                & = (m_{0,0} \alpha_0, \dots, m_{r-1, 0} \alpha_0) + \dots + (m_{0,m-1} \alpha_{m-1}, \dots, m_{r-1, m-1} \alpha_{m-1}) \\
+		                & = \alpha_0 (m_{0,0}, \dots, m_{r-1, 0}) + \dots + \alpha_{m-1} (m_{0,m-1}, \dots, m_{r-1, m-1}).
+	      \end{align*}
+	      Note que $(m_{ij})_{0 \le i < r}$ é a j-ésima coluna de $M$. Assim,
+	      \[
+		      M\bfalpha = \alpha_0 \bfv_0 + \alpha_1 \bfv_1 + \dots + \alpha_{m-2} \bfv_{m-2} + \alpha_{m-1} \bfv_{m-1} = \sum_{0 \le j < m-1} \alpha_j \bfv_j.
+	      \]
+\end{enumerate}
+
+Queremos mostrar que se $\bfw$ é uma combinação linear dos vetores $\bfu_j$ definidos por $\bfu_j=\sum_{0\leq i<m}\alpha_{ij}\bfv_i$,
+então $\bfw$ é uma combinação linear dos $\bfv_i$; em outras palavras, que
+\[ \bfw=\sum_{0\leq i<m}\gamma_i\bfv_i, \qquad \text{onde } \gamma_i=\bfalpha_i\cdot\bfbeta \]
+para todo $0\leq i < m$. Temos, por hipótese,
+\begin{align*}
+	\bfw
+	 & = \sum_{0 \le j < n} \beta_j \bfu_j                                           \\
+	 & = \sum_{0 \le j < n} \beta_j \left( \sum_{0\leq i<m}\alpha_{ij}\bfv_i \right) \\
+	 & = \sum_{0 \le j < n} \sum_{0\leq i<m} \alpha_{ij} \beta_j \bfv_i.
+\end{align*}
+
+Pela comutatividade da soma no corpo $\FF$, podemos mudar a ordem das expressões, tal que
+\[
+	\bfw = \sum_{0\leq i<m} \left( \sum_{0 \le j < n} \alpha_{ij} \beta_j \right) \bfv_i.
+\]
+Obtemos, então, a combinação linear
+\[
+	\bfw = \sum_{0\leq i<m} \gamma_i \bfv_i, \qquad \text{tomando } \gamma_i = \sum_{0 \le j < n} \alpha_{ij} \beta_j.
+\]
+Resta evidenciar que $\gamma_i = \bfalpha_i \cdot \bfbeta$. Considere a matriz $A$ e o vetor coluna $\bfbeta$ tais que
+\[
+	A = (\alpha_{i,j})_{0 \le i < m, 0 \le j < n} \in \FF^{m \times n} \qquad \text{e} \qquad \bfbeta = \begin{pmatrix}
+		\beta_0 \\ \beta_1 \\ \dots \\ \beta_{n-1}
+	\end{pmatrix}.
+\]
+Usando o exercício \textbf{E19}, concluímos
+\[
+	(A\bfbeta)_i = \bfalpha_i \cdot \bfbeta = \sum_{j = 0}^{n-1} \alpha_{i,j}\beta_{j} = \gamma_i \qquad \text{ou, em outros termos, } \bfgamma = A \bfbeta.
+\]
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:
