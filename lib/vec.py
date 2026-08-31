@@ -1,12 +1,11 @@
 # Copyright 2013 Philip N. Klein
 
-
 from __future__ import annotations
 
 from typing import override
 
 
-def getitem[D](v: Vec[D], k: D) -> complex:
+def getitem[D](v: Vec[D], k: D) -> float:
     """
     Return the value of entry k in v.
     Be sure getitem(v,k) returns 0 if k is not represented in v.f.
@@ -22,7 +21,7 @@ def getitem[D](v: Vec[D], k: D) -> complex:
     return v.f.get(k, 0)
 
 
-def setitem[D, F](v: Vec[D], k: D, val: complex) -> None:
+def setitem[D, F](v: Vec[D], k: D, val: float) -> None:
     """
     Set the element of v with label d to be val.
     setitem(v,d,val) should set the value for key d even if d
@@ -126,7 +125,7 @@ def add[D](u: Vec[D], v: Vec[D]) -> Vec[D]:
     return Vec(u.D, {key: u[key] + v[key] for key in u.D})
 
 
-def dot[D](u: Vec[D], v: Vec[D]) -> complex:
+def dot[D](u: Vec[D], v: Vec[D]) -> float:
     """
     Returns the dot product of the two vectors.
 
@@ -162,7 +161,7 @@ def dot[D](u: Vec[D], v: Vec[D]) -> complex:
     return sum([u[key] * v[key] for key in u.D])
 
 
-def scalar_mul[D](v: Vec[D], alpha: complex) -> Vec[D]:
+def scalar_mul[D](v: Vec[D], alpha: float) -> Vec[D]:
     """
     Returns the scalar-vector product alpha times v.
 
@@ -210,35 +209,35 @@ class Vec[D]:
     f - a dictionary mapping (some) domain elements to field elements. Elements of D not appearing in f are implicitly mapped to zero
     """
 
-    def __init__(self, labels: set[D], function: dict[D, complex]):
+    def __init__(self, labels: set[D], function: dict[D, float]):
         assert isinstance(labels, set)
         assert isinstance(function, dict)
         self.D: set[D] = labels
-        self.f: dict[D, complex] = function
+        self.f: dict[D, float] = function
 
-    def __getitem__(self, key: D) -> complex:
+    def __getitem__(self, key: D) -> float:
         return getitem(self, key)
 
-    def __setitem__(self, key: D, value: complex) -> None:
+    def __setitem__(self, key: D, value: float) -> None:
         setitem(self, key, value)
 
     def __neg__(self) -> Vec[D]:
         return neg(self)
 
-    def __rmul__(self, scalar: complex) -> Vec[D]:
+    def __rmul__(self, scalar: float) -> Vec[D]:
         return scalar_mul(self, scalar)
 
-    def __mul__(self, other: Vec[D]) -> complex:
+    def __mul__(self, other: Vec[D]) -> float:
         # If other is a vector, returns the dot product of self and other
         return dot(self, other)
 
-    def __truediv__(self, other: complex) -> Vec[D]:  # Scalar division
+    def __truediv__(self, other: float) -> Vec[D]:  # Scalar division
         return (1 / other) * self
 
     def __add__(self, other: Vec[D]) -> Vec[D]:
         return add(self, other)
 
-    def __radd__(self, other: complex) -> Vec[D] | None:
+    def __radd__(self, other: float) -> Vec[D] | None:
         "Hack to allow sum(...) to work with vectors"
         if other == 0:
             return self
@@ -274,7 +273,7 @@ class Vec[D]:
         wd = dict(
             [
                 (k, (1 + max(len(str(k)), len("{0:.{1}G}".format(self[k], numdec)))))
-                if isinstance(self[k], complex)
+                if isinstance(self[k], float)
                 else (k, (1 + max(len(str(k)), len(str(self[k])))))
                 for k in D_list
             ]
@@ -283,7 +282,7 @@ class Vec[D]:
         s2 = "".join(
             [
                 "{0:>{1}.{2}G}".format(self[k], wd[k], numdec)
-                if isinstance(self[k], complex)
+                if isinstance(self[k], float)
                 else "{0:>{1}}".format(self[k], wd[k])
                 for k in D_list
             ]

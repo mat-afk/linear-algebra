@@ -1,5 +1,7 @@
 # Copyright 2013 Philip N. Klein
+
 from numbers import Number
+
 
 class One:
     def __add__(self, other): return self if other == 0 else 0

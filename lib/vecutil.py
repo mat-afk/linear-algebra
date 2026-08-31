@@ -1,9 +1,9 @@
 # Copyright 2013 Philip N. Klein
 
-from lib.vec import Vec
+from vec import Vec
 
 
-def list2vec(L: list[complex]):
+def list2vec(L: list[float]) -> Vec[int]:
     """Given a list L of field elements, return a Vec with domain {0...len(L)-1}
     whose entry i is L[i]
 
