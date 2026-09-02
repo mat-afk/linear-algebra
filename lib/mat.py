@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from typing import overload, override
 
+from gf2 import Field
 from vec import Vec
+from vecutil import zero_vec
 
 # Test your Mat class over R and also over GF(2).  The following tests use only R.
 
 
-def getitem[R, C](M: Mat[R, C], k: tuple[R, C]) -> float:
+def getitem[R, C](M: Mat[R, C], k: tuple[R, C]) -> Field:
     """
     Returns the value of entry k in M, where k is a 2-tuple
     >>> M = Mat(({1,3,5}, {'a'}), {(1,'a'):4, (5,'a'): 2})
@@ -18,7 +20,6 @@ def getitem[R, C](M: Mat[R, C], k: tuple[R, C]) -> float:
     >>> M[3,'a']
     0
     """
-
     assert k[0] in M.D[0] and k[1] in M.D[1]
 
     return M.f.get(k, 0)
@@ -47,7 +48,6 @@ def equal[R, C](A: Mat[R, C], B: Mat[R, C]) -> bool:
     >>> A == Mat(({'a','b'}, {'A','B'}), {('a','B'):2, ('b','A'):1})
     True
     """
-
     assert A.D == B.D
 
     for r in A.D[0]:
@@ -58,7 +58,7 @@ def equal[R, C](A: Mat[R, C], B: Mat[R, C]) -> bool:
     return True
 
 
-def setitem[R, C](M: Mat[R, C], k: tuple[R, C], val: float) -> None:
+def setitem[R, C](M: Mat[R, C], k: tuple[R, C], val: Field) -> None:
     """
     Set entry k of Mat M to val, where k is a 2-tuple.
     >>> M = Mat(({'a','b','c'}, {5}), {('a', 5):3, ('b', 5):7})
@@ -110,7 +110,7 @@ def add[R, C](A: Mat[R, C], B: Mat[R, C]) -> Mat[R, C]:
     return Mat(A.D, {k: A[k] + B[k] for k in A.f})
 
 
-def scalar_mul[R, C](M: Mat[R, C], x: float) -> Mat[R, C]:
+def scalar_mul[R, C](M: Mat[R, C], x: Field) -> Mat[R, C]:
     """
     Returns the result of scaling M by x.
 
@@ -169,7 +169,7 @@ def vector_matrix_mul[R, C](v: Vec[R], M: Mat[R, C]) -> Vec[C]:
 
     assert rows == v.D
 
-    u = Vec(columns, {c: 0 for c in columns})
+    u = zero_vec(columns)
 
     for c in columns:
         for r in rows:
@@ -207,7 +207,7 @@ def matrix_vector_mul[R, C](M: Mat[R, C], v: Vec[C]) -> Vec[R]:
 
     assert columns == v.D
 
-    u = Vec(rows, {r: 0 for r in rows})
+    u = zero_vec(rows)
 
     for r in rows:
         for c in columns:
@@ -261,17 +261,22 @@ def matrix_matrix_mul[R, T, C](A: Mat[R, T], B: Mat[T, C]) -> Mat[R, C]:
 
 class Mat[R, C]:
     def __init__(
-        self, labels: tuple[set[R], set[C]], function: dict[tuple[R, C], float]
+        self, labels: tuple[set[R], set[C]], function: dict[tuple[R, C], Field]
     ):
         assert isinstance(labels, tuple)
         assert isinstance(labels[0], set) and isinstance(labels[1], set)
         assert isinstance(function, dict)
-        self.D = labels
-        self.f = function
+        self.D: tuple[set[R], set[C]] = labels
+        self.f: dict[tuple[R, C], Field] = function
 
-    __getitem__ = getitem
-    __setitem__ = setitem
-    transpose = transpose
+    def __getitem__(self, key: tuple[R, C]) -> Field:
+        return getitem(self, key)
+
+    def __setitem__(self, key: tuple[R, C], val: Field) -> None:
+        setitem(self, key, val)
+
+    def transpose(self) -> Mat[C, R]:
+        return transpose(self)
 
     def __neg__(self) -> Mat[R, C]:
         return (-1) * self
@@ -283,10 +288,10 @@ class Mat[R, C]:
     def __mul__(self, other: Vec[C]) -> Vec[R]: ...
 
     @overload
-    def __mul__(self, other: float) -> Mat[R, C]: ...
+    def __mul__(self, other: Field) -> Mat[R, C]: ...
 
     def __mul__[T](
-        self, other: Mat[C, T] | Vec[C] | float
+        self, other: Mat[C, T] | Vec[C] | Field
     ) -> Mat[R, T] | Vec[R] | Mat[R, C]:
         if isinstance(other, Mat):
             return matrix_matrix_mul(self, other)
@@ -302,14 +307,15 @@ class Mat[R, C]:
     @overload
     def __rmul__(self, other: float) -> Mat[R, C]: ...
 
-    def __rmul__(self, other: Vec[R] | float) -> Vec[C] | Mat[R, C]:
+    def __rmul__(self, other: Vec[R] | Field) -> Vec[C] | Mat[R, C]:
         if isinstance(other, Vec):
             return vector_matrix_mul(other, self)
 
         # Assume scalar
         return scalar_mul(self, other)
 
-    __add__ = add
+    def __add__(self, other: Mat[R, C]) -> Mat[R, C]:
+        return add(self, other)
 
     def __radd__(self, other: float) -> Mat[R, C] | None:
         "Hack to allow sum(...) to work with matrices"
@@ -330,6 +336,7 @@ class Mat[R, C]:
     def copy(self) -> Mat[R, C]:
         return Mat(self.D, self.f.copy())
 
+    @override
     def __str__(self, rows: list[R] | None = None, cols: list[C] | None = None) -> str:
         "string representation for print()"
         if rows == None:
@@ -377,6 +384,7 @@ class Mat[R, C]:
     def pp(self, rows: list[R], cols: list[C]) -> None:
         print(self.__str__(rows, cols))
 
+    @override
     def __repr__(self) -> str:
         "evaluatable representation"
         return "Mat(" + str(self.D) + ", " + str(self.f) + ")"

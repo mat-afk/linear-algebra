@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-from typing import override
+from typing import TypeVar, override
+
+from gf2 import Field
+
+D = TypeVar("D", int, str)
 
 
-def getitem[D](v: Vec[D], k: D) -> float:
+def getitem[D](v: Vec[D], k: D) -> Field:
     """
     Return the value of entry k in v.
     Be sure getitem(v,k) returns 0 if k is not represented in v.f.
@@ -21,7 +25,7 @@ def getitem[D](v: Vec[D], k: D) -> float:
     return v.f.get(k, 0)
 
 
-def setitem[D, F](v: Vec[D], k: D, val: float) -> None:
+def setitem[D](v: Vec[D], k: D, val: Field) -> None:
     """
     Set the element of v with label d to be val.
     setitem(v,d,val) should set the value for key d even if d
@@ -43,7 +47,7 @@ def setitem[D, F](v: Vec[D], k: D, val: float) -> None:
     v.f[k] = val
 
 
-def equal[D](u: Vec[D], v: Vec[D]) -> bool:
+def equal[D, F: Field](u: Vec[D], v: Vec[D]) -> bool:
     """
     Return true iff u is equal to v.
     Because of sparse representation, it is not enough to compare dictionaries
@@ -125,7 +129,7 @@ def add[D](u: Vec[D], v: Vec[D]) -> Vec[D]:
     return Vec(u.D, {key: u[key] + v[key] for key in u.D})
 
 
-def dot[D](u: Vec[D], v: Vec[D]) -> float:
+def dot[D](u: Vec[D], v: Vec[D]) -> Field:
     """
     Returns the dot product of the two vectors.
 
@@ -161,7 +165,7 @@ def dot[D](u: Vec[D], v: Vec[D]) -> float:
     return sum([u[key] * v[key] for key in u.D])
 
 
-def scalar_mul[D](v: Vec[D], alpha: float) -> Vec[D]:
+def scalar_mul[D](v: Vec[D], alpha: Field) -> Vec[D]:
     """
     Returns the scalar-vector product alpha times v.
 
@@ -209,35 +213,35 @@ class Vec[D]:
     f - a dictionary mapping (some) domain elements to field elements. Elements of D not appearing in f are implicitly mapped to zero
     """
 
-    def __init__(self, labels: set[D], function: dict[D, float]):
+    def __init__(self, labels: set[D], function: dict[D, Field]):
         assert isinstance(labels, set)
         assert isinstance(function, dict)
         self.D: set[D] = labels
-        self.f: dict[D, float] = function
+        self.f: dict[D, Field] = function
 
-    def __getitem__(self, key: D) -> float:
+    def __getitem__(self, key: D) -> Field:
         return getitem(self, key)
 
-    def __setitem__(self, key: D, value: float) -> None:
+    def __setitem__(self, key: D, value: Field) -> None:
         setitem(self, key, value)
 
     def __neg__(self) -> Vec[D]:
         return neg(self)
 
-    def __rmul__(self, scalar: float) -> Vec[D]:
+    def __rmul__(self, scalar: Field) -> Vec[D]:
         return scalar_mul(self, scalar)
 
-    def __mul__(self, other: Vec[D]) -> float:
+    def __mul__(self, other: Vec[D]) -> Field:
         # If other is a vector, returns the dot product of self and other
         return dot(self, other)
 
-    def __truediv__(self, other: float) -> Vec[D]:  # Scalar division
+    def __truediv__(self, other: Field) -> Vec[D]:  # Scalar division
         return (1 / other) * self
 
     def __add__(self, other: Vec[D]) -> Vec[D]:
         return add(self, other)
 
-    def __radd__(self, other: float) -> Vec[D] | None:
+    def __radd__(self, other: Field) -> Vec[D] | None:
         "Hack to allow sum(...) to work with vectors"
         if other == 0:
             return self
@@ -257,11 +261,8 @@ class Vec[D]:
     def is_almost_zero(self) -> bool:
         s = 0
         for x in self.f.values():
-            if isinstance(x, (int, float)):
+            if isinstance(x, float):
                 s += x * x
-            else:
-                y = abs(x)
-                s += y * y
 
         return s < 1e-20
 

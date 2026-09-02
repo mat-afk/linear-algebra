@@ -1,5 +1,7 @@
 # Copyright 2013 Philip N. Klein
 
+from typing import Any
+
 from mat import Mat
 from vec import Vec
 
@@ -62,7 +64,9 @@ def mat2coldict[R, C](A: Mat[R, C]) -> dict[C, Vec[R]]:
     return {col: Vec(A.D[0], {row: A[row, col] for row in A.D[0]}) for col in A.D[1]}
 
 
-def coldict2mat[R](coldict: dict[int, Vec[R]] | list[Vec[R]]) -> Mat[R, int]:
+def coldict2mat[R, C](
+    coldict: dict[Any, Vec[R]] | list[Vec[R]],
+) -> Mat[R, Any]:
     """
     Given a dictionary or list whose values are Vecs, returns the Mat having these
     Vecs as its columns.  This is the inverse of mat2coldict.
@@ -83,6 +87,7 @@ def coldict2mat[R](coldict: dict[int, Vec[R]] | list[Vec[R]]) -> Mat[R, int]:
     """
     row_labels = value(coldict).D
     col_labels = keys(coldict)
+
     return Mat(
         (row_labels, set(col_labels)),
         {(r, c): coldict[c][r] for c in col_labels for r in row_labels},

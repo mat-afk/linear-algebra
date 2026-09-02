@@ -1,0 +1,271 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+% ------------------------------------------------------------
+% Pacotes
+% ------------------------------------------------------------
+
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{dsfont}
+
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{
+a4paper,
+left=2.5cm,
+right=2.5cm,
+top=2.5cm,
+bottom=2.5cm
+}
+
+\setstretch{1.15}
+
+\setlist[enumerate]{
+topsep=0.5em,
+itemsep=0.5em,
+parsep=0pt,
+partopsep=0pt
+}
+
+\parindent=0pt
+
+\lstdefinestyle{python}{
+language=Python,
+basicstyle=\ttfamily\small,
+keywordstyle=\bfseries,
+commentstyle=\itshape,
+stringstyle=\ttfamily,
+numbers=left,
+numberstyle=\scriptsize,
+numbersep=8pt,
+stepnumber=1,
+frame=single,
+framesep=5pt,
+framerule=0.4pt,
+breaklines=true,
+breakatwhitespace=false,
+showstringspaces=false,
+tabsize=4,
+columns=fullflexible,
+keepspaces=true
+}
+
+\lstdefinestyle{output}{
+basicstyle=\ttfamily\small,
+numbers=none,
+frame=single,
+framesep=5pt,
+framerule=0.4pt,
+breaklines=true,
+columns=fullflexible,
+keepspaces=true
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E30 \hfill
+\textbf{Data:} 1 de setembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Queremos verificar se todas as configurações iniciais de um tabuleiro $n \times n$ de \textit{Lights Out} tem solução. Primeiramente, vamos executar procedimento \verb|button_vectors| para $n$ pequenos. Vejamos os resultados para $n = 2$
+
+\begin{lstlisting}[style=output]
+(0, 0) (0, 1) (1, 0) (1, 1)
+-----------------------------
+(0, 0) | 1 1 1 0
+(0, 1) | 1 1 0 1
+(1, 0) | 1 0 1 1
+(1, 1) | 0 1 1 1
+\end{lstlisting}
+
+e para $n = 3$
+
+\begin{lstlisting}[style=output]
+(0, 0) (0, 1) (0, 2) (1, 0) (1, 1) (1, 2) (2, 0) (2, 1) (2, 2)
+----------------------------------------------------------------
+(0, 0) | 1 1 0 1 0 0 0 0 0
+(0, 1) | 1 1 1 0 1 0 0 0 0
+(0, 2) | 0 1 1 0 0 1 0 0 0
+(1, 0) | 1 0 0 1 1 0 1 0 0
+(1, 1) | 0 1 0 1 1 1 0 1 0
+(1, 2) | 0 0 1 0 1 1 0 0 1
+(2, 0) | 0 0 0 1 0 0 1 1 0
+(2, 1) | 0 0 0 0 1 0 1 1 1
+(2, 2) | 0 0 0 0 0 1 0 1 1
+\end{lstlisting}
+
+Note que não apresentamos o resultado para $n = 4$ porque ele já é grande o suficiente para não caber neste dcumento. Para investigar aquela conjectura, devemos implementar, primeiramente, o procedimento \verb|GF2_span| enunciado no exercício \textbf{E22}.
+
+\medskip
+
+A implementação proposta abaixo, como todas as outras presentes neste documento e que serão entregues com ele, foi feita usando Python na versão 3.14 -- usar uma versão de 3.12 em diante é particularmente importante para que o código suporte genéricos. Eis, então, o arquivo \verb|e22.py|.
+
+\medskip
+
+\begin{lstlisting}[style=python]
+from vec import Vec
+from vecutil import zero_vec
+
+def GF2_span[D](labels: set[D], L: list[Vec[D]]) -> list[Vec[D]]:
+span = {zero_vec(labels)}
+
+for v in L:
+    span |= {u + v for u in span}
+
+return list(span)
+
+\end{lstlisting}
+
+\medskip
+
+Esse procedimento recebe um conjunto de labels, que representa o domínio, e uma lista de vetores em $GF(2)$. Então, inicializamos o \verb|span| com o vetor nulo e iteramos pela lista \verb|L| fazendo a união do atual \verb|span| com a soma dos vetores já no conjunto com o atualmente selecionado na iteração da lista \verb|L|. Assim, obtemos todas as combinações lineares dos vetores em \verb|L| sobre $GF(2)$.
+
+\medskip
+
+Para efetivamente decidir se todas as configurações iniciais de \textit{Lights Out} tem solução, precisamos verificar se espaço vetorial gerado pelos botões tem o mesmo tamanho que todas as configurações possíveis no tabuleiro. -- ou seja, conseguimos chegar a qualquer configuração apertando uma sequência de botões. Em outras palavras, vamos testar se a cardinalidade do espaço das colunas da matriz
+\[ B = \left(\bfu_1, \bfu_2, \dots, \bfu_n \right), \]
+em que cada $\bfu$ é um vetor coluna que representa um botão do jogo, é igual a $2^{n^2}$ -- cada uma das $n^2$ células da matriz pode ser $0$ ou $1$. Isto é,
+\[ \# Span\{\bfu_1, \bfu_2, \dots, \bfu_n\} \stackrel{?}{=} 2^{n^2}. \]
+
+\medskip
+
+Assim, escrevemos o procedimento \verb|column_space| para obter todas as combinações lineares das colunas de uma matriz, que geramos abaixo usando \verb|button_vectors| e \verb|coldict2mat|. Então, a partir de \verb|e30.py|
+
+\medskip
+
+\begin{lstlisting}[style=python]
+from e22 import GF2_span
+from gf2 import one
+from mat import Mat
+from matutil import coldict2mat, mat2coldict
+from vec import Vec
+
+
+def button_vectors(n: int):
+    D = {(i, j) for i in range(n) for j in range(n)}
+
+    vecdict = {
+        (i, j): Vec(
+            D,
+            dict(
+                [((x, j), one)
+                    for x in range(max(i - 1, 0), min(i + 2, n))]
+                + [((i, y), one)
+                    for y in range(max(j - 1, 0), min(j + 2, n))]
+            ),
+        )
+        for (i, j) in D
+    }
+
+    return vecdict
+
+
+def column_space[D](A: Mat[D, D]) -> list[Vec[D]]:
+    columns_vectors: list[Vec[D]] = list(mat2coldict(A).values())
+
+    columns = A.D[1]
+
+    return GF2_span(columns, columns_vectors)
+
+
+n = 4
+
+B = coldict2mat(button_vectors(n))
+
+button_space = len(column_space(B))
+number_of_configurations = 2 ** (n * n)
+
+has_solution = button_space == number_of_configurations
+
+print(f"For n = {n}:")
+print(f"Button space: {button_space}")
+print(f"All configurations: {number_of_configurations}")
+print(
+    "Has solution!"
+    if has_solution
+    else "Not all configurations have a solution."
+)
+\end{lstlisting}
+
+\medskip
+
+vemos que
+
+\medskip
+
+\begin{lstlisting}[style=output]
+For n = 2:
+Button space: 16
+All configurations: 16
+Has solution!
+
+For n = 3:
+Button space: 512
+All configurations: 512
+Has solution!
+
+For n = 4:
+Button space: 4096
+All configurations: 65536
+Not all configurations have a solution.
+\end{lstlisting}
+
+\medskip
+
+Podemos concluir que todas as configurações iniciais tem solução para $n = 2$ e $n = 3$, mas nem todas elas tem para $n = 4$.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:
