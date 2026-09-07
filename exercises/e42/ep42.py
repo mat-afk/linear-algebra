@@ -25,6 +25,15 @@ H = listlist2mat(
     ]
 )
 
+R = listlist2mat(
+    [
+        [zero, zero, zero, zero, zero, zero, one],
+        [zero, zero, zero, zero, zero, one, zero],
+        [zero, zero, zero, zero, one, zero, zero],
+        [zero, zero, one, zero, zero, zero, zero],
+    ]
+)
+
 
 def find_error(s: Vec[int]) -> Vec[int]:
     column_vecs = list(mat2coldict(H).values())
@@ -48,13 +57,7 @@ def encode_with_errors(s: str, f: float) -> Mat[int, int]:
 
 
 def decode_plain(C_TILDE: Mat[int, int]) -> str:
-    bits = [
-        C_TILDE[i, j]
-        for j in C_TILDE.D[1]
-        for i in [6, 5, 4, 2]
-    ]
-
-    return bits2str(bits)
+    return bits2str(mat2bits(C_TILDE))
 
 
 def correct(C_TILDE: Mat[int, int]) -> Mat[int, int]:
@@ -65,4 +68,5 @@ def correct(C_TILDE: Mat[int, int]) -> Mat[int, int]:
 
 
 def decode(C_TILDE: Mat[int, int]) -> str:
-    return decode_plain(correct(C_TILDE))
+    C = correct(C_TILDE)
+    return decode_plain(R * C)
