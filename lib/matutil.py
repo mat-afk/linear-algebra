@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from GF2 import Field
 from mat import Mat
 from vec import Vec
 
@@ -121,7 +122,7 @@ def rowdict2mat[C](rowdict: dict[int, Vec[C]] | list[Vec[C]]) -> Mat[int, C]:
     )
 
 
-def listlist2mat(L: list[list[float]]) -> Mat[int, int]:
+def listlist2mat(L: list[list[Field]]) -> Mat[int, int]:
     """Given a list of lists of field elements, return a matrix whose ith row consists
     of the elements of the ith list.  The row-labels are {0...len(L)}, and the
     column-labels are {0...len(L[0])}

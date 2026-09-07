@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import overload, override
 
-from gf2 import Field
+from GF2 import Field
 from vec import Vec
 from vecutil import zero_vec
 

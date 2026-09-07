@@ -1,6 +1,6 @@
 # Copyright 2013 Philip N. Klein
 
-from gf2 import Field
+from GF2 import Field
 from vec import Vec
 
 

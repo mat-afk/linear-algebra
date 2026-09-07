@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TypeVar, override
 
-from gf2 import Field
+from GF2 import Field
 
 D = TypeVar("D", int, str)
 

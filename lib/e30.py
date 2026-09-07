@@ -1,5 +1,5 @@
 from e22 import GF2_span
-from gf2 import one
+from GF2 import one
 from mat import Mat
 from matutil import coldict2mat, mat2coldict
 from vec import Vec

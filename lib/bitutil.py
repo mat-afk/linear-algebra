@@ -1,5 +1,4 @@
 # Copyright 2013 Philip N. Klein
-
 """
 Implements several convenience operations for use with the ECC lab.
 
@@ -12,11 +11,11 @@ Requires: fields matutil
 
 import random
 
-import mat
-from gf2 import one, zero
+from GF2 import Field, one, zero
+from mat import Mat, transpose
 
 
-def str2bits(inp):
+def str2bits(inp: str) -> list[Field]:
     """
     Convert a string into a list of bits, with each character's bits in order
     of increasing significance.
@@ -25,7 +24,7 @@ def str2bits(inp):
     return [one if ord(s) & b else zero for s in inp for b in bs]
 
 
-def bits2str(inp):
+def bits2str(inp: list[Field]) -> str:
     """
     Convert a list of bits into a string.  If the number of bits is not a
     multiple of 8, the last group of bits will be padded with zeros.
@@ -37,7 +36,7 @@ def bits2str(inp):
     )
 
 
-def bits2mat(bits, nrows=4, trans=False):
+def bits2mat(bits: list[Field], nrows: int = 4, trans: bool = False) -> Mat[int, int]:
     """
     Convert a list of bits into a matrix with nrows rows.
 
@@ -48,14 +47,15 @@ def bits2mat(bits, nrows=4, trans=False):
     trans -- whether to reverse rows and columns of the matrix (default False)
     """
     ncols = len(bits) // nrows
-    f = {(i, j): one for j in range(ncols) for i in range(nrows) if bits[nrows * j + i]}
-    A = mat.Mat((set(range(nrows)), set(range(ncols))), f)
-    if trans:
-        A = mat.transpose(A)
-    return A
+    f: dict[tuple[int, int], Field] = {
+        (i, j): one for j in range(ncols) for i in range(nrows) if bits[nrows * j + i]
+    }
+    A = Mat((set(range(nrows)), set(range(ncols))), f)
+
+    return transpose(A) if trans else A
 
 
-def mat2bits(A, trans=False):
+def mat2bits(A: Mat[int, int], trans: bool = False) -> list[Field]:
     """
     Convert a matrix into a list of bits.
 
@@ -66,14 +66,16 @@ def mat2bits(A, trans=False):
     """
     if trans:
         return [A[i, j] for i in sorted(A.D[0]) for j in sorted(A.D[1])]
-    else:
-        return [A[i, j] for j in sorted(A.D[1]) for i in sorted(A.D[0])]
+
+    return [A[i, j] for j in sorted(A.D[1]) for i in sorted(A.D[0])]
 
 
-def noise(A, freq):
+def noise[R, C](A: Mat[R, C], freq: float) -> Mat[R, C]:
     """
     return a random noise matrix with the same domain as A.
     The probability for 1 in any entry of the matrix is freq.
     """
-    f = {(i, j): one for i in A.D[0] for j in A.D[1] if random.random() < freq}
-    return mat.Mat(A.D, f)
+    f: dict[tuple[R, C], Field] = {
+        (i, j): one for i in A.D[0] for j in A.D[1] if random.random() < freq
+    }
+    return Mat(A.D, f)
