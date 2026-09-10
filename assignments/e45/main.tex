@@ -1,0 +1,162 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E45 \hfill
+\textbf{Data:} 15 de setembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Vamos considerar as matrizes $H_n$ do exercício \textbf{E43}, sendo $\bfv_1, \dots, \bfv_N \in \{1, -1\}^N$ as colunas de $H_n$, tais que
+    \[ H_n = \left[ \bfv_1 \mid \dots \mid \bfv_N \right]. \]
+Sabemos que um vetor $\bfa \in \FF^N$ pode ser escrito como
+    \[ \bfa = \alpha_1 \bfv_1 + \dots + \alpha_N \bfv_N \qquad \text{e} \qquad \bfa = \beta_1 \bfv_1 + \dots + \beta_N \bfv_N. \]
+Queremos demonstrar que $\alpha_i = \beta_i$ para todo $i \in \{1, \dots, N\}$. Por hipótese, podemos igualar ambas as representações de $\bfa$
+    \[\alpha_1 \bfv_1 + \dots + \alpha_N \bfv_N = \beta_1 \bfv_1 + \dots + \beta_N \bfv_N, \]
+de modo que obtemos
+    \[ (\alpha_1 - \beta_1) \bfv_1 + \dots + (\alpha_N - \beta_N) \bfv_N = \bfzero. \]
+Vemos que se $\bfv_1, \dots, \bfv_N$ forem linearmente independentes, então $\alpha_i - \beta_i = 0 \implies \alpha_i=\beta_i$ para todo $i$. Portanto, em outras palavras, devemos provar a independência linear entre as colunas de $H_n$. Temos, como definido em \textbf{E43},
+    \[
+        H_1 =
+        \begin{bmatrix}
+        1 & 1 \\
+        1 & -1
+        \end{bmatrix}, \qquad H_n = H_1 \otimes H_{n-1}.
+    \]
+Se as colunas de $H_{n-1}$ são $\bfw_1, \dots, \bfw_M$, para $M = 2^{n-1}$ então as colunas de $H_n$ são
+    \[
+        \begin{bmatrix}
+            \bfw_1 \\
+            \bfw_1
+        \end{bmatrix}, \dots,
+        \begin{bmatrix}
+            \bfw_M \\
+            \bfw_M
+        \end{bmatrix},
+        \begin{bmatrix}
+            \bfw_1 \\
+            -\bfw_1
+        \end{bmatrix}, \dots,
+        \begin{bmatrix}
+            \bfw_M \\
+            -\bfw_M
+        \end{bmatrix}
+    \]
+Note que, para $n = 1$, temos
+    \[
+        \bfv_1 = \begin{bmatrix}
+            1 \\
+            1
+        \end{bmatrix} \qquad \text{e} \qquad
+        \bfv_2 = \begin{bmatrix}
+            1 \\
+            -1
+        \end{bmatrix}
+    \]
+Considere $\alpha \bfv_1 + \beta \bfv_2 = \bfzero$. Então, valem $\alpha + \beta = 0$ e $\alpha - \beta = 0$ e, portanto, $\alpha = 0$ e $\beta = 0$. Assim, vemos que as colunas de $H_1$ são linearmente independentes. Suponha, agora, que as colunas de $H_{n-1}$, isto é, $\bfw_1, \dots, \bfw_M$, sejam linearmente independentes dois a dois. Queremos mostrar que as colunas de
+    \[
+        H_n = \begin{bmatrix}
+            H_{n-1} & H_{n-1} \\
+            H_{n-1} & -H_{n-1}
+        \end{bmatrix}
+    \]
+também o são. Considere a combinação linear
+    \[
+        \sum_{i = 1}^M \alpha_i
+        \begin{bmatrix}
+            \bfw_i \\
+            \bfw_i
+        \end{bmatrix} +
+        \sum_{i = 1}^M \beta_i
+        \begin{bmatrix}
+            \bfw_i \\
+            -\bfw_i
+        \end{bmatrix} =
+        \begin{bmatrix}
+            \bfzero \\
+            \bfzero
+        \end{bmatrix}.
+    \]
+Como
+    \[ \sum_{i = 1}^M \alpha_i \bfw_i + \beta_i \bfw_i = \sum_{i = 1}^M (\alpha_i + \beta_i) \bfw_i = \bfzero \]
+e
+    \[ \sum_{i = 1}^M \alpha_i \bfw_i + \beta_i (-\bfw_i) = \sum_{i = 1}^M (\alpha_i - \beta_i) \bfw_i = \bfzero \]
+e sabemos, por hipótese de indução, que os vetores coluna $\bfw_i$ são todos linearmente independentes dois a dois, podemos concluir
+    \begin{equation*}
+        \begin{cases}
+          \alpha_i + \beta_i = 0 \\
+          \alpha_i - \beta_i = 0
+        \end{cases} \implies
+        \begin{cases}
+          \alpha_i = 0 \\
+          \beta_i = 0
+        \end{cases}, \qquad \forall i \in \{1, \dots, M\}.
+    \end{equation*}
+Se aquela combinação linear só é nula quando todos os coeficientes são $0$, então as colunas de $H_n$ são também linearmente independentes. Mais ainda, provamos, por indução, que isso vale para qualquer $n \ge 1$, como queríamos.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:
