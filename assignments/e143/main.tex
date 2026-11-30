@@ -1,0 +1,169 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+\def\F{\mathcal{F}}
+\def\P{\mathcal{P}}
+
+
+\def\Span{\mathop{\rm Span}}
+\def\dim{\mathop{\rm dim}}
+\def\Grow{\mathop{\rm Grow}}
+\def\Shrink{\mathop{\rm Shrink}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfb{\mathbf{b}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+\def\bfx{\mathbf{x}}
+\def\bfy{\mathbf{y}}
+\def\bfp{\mathbf{p}}
+\def\bfq{\mathbf{q}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+\newcommand\Rmlabel{\upshape({\itshape\Roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E143 \hfill
+\textbf{Data:} 10 de novembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Sejam $\bfv_1, \dots, \bfv_n \in \R^m$ linearmente independentes e seja $V = \Span \{ \bfv_1, \dots, \bfv_n \}$. Considere $Q$ como no exercício \textbf{E142}, isto é,
+\[
+    Q = \begin{bmatrix}
+        \bfq_1 \mid \dots \mid \bfq_n
+    \end{bmatrix} \in \R^{m \times n} \qquad \text{tal que} \qquad Q^\top Q = I_n,
+\]
+com $A = \left[ \bfv_1 \mid \dots \mid \bfv_n \right]$. Vamos provar que
+\[
+    \bfb^{||V} = Q Q^\top \bfb
+\]
+para todo $\bfb \in \R^m$. Veja que as colunas de $Q$ formam uma base ortonormal de $V$, o que significa
+\[
+    \bfq_i^\top \bfq_j = \begin{cases}
+        1, & i = j, \\
+        0, & i \not = j.
+    \end{cases}
+    \qquad 
+    \text{e}
+    \qquad
+    V = \Span\{ \bfq_1, \dots, \bfq_n \}.
+\]
+Escreva
+\[
+    Q Q^\top = \begin{bmatrix}
+        \mid & & \mid \\
+        \bfq_1 & \dots & \bfq_n \\
+        \mid & & \mid \\
+    \end{bmatrix}
+    \begin{bmatrix}
+        - & \bfq_1^\top & - \\ 
+        & \vdots & \\ 
+        - & \bfq_n^\top & -
+    \end{bmatrix}
+    = \sum_{i=1}^n \bfq_i \bfq_i^\top    
+\]
+como em \textbf{E136}. Tome um $\bfb \in \R^m$ arbitrário e multiplique-o de ambos os lados para obter
+\[
+    Q Q^\top \bfb = \sum_{i=1}^n \bfq_i (\bfq_i^\top \bfb)
+\]
+Observe que $\lambda_i = \bfq_i^\top \bfb \in \R$. Como $V$ é um espaço vetorial, e portanto, é fechado sob a adição e a multiplicação por escalar, e $\bfq_i \in V$, então
+\[
+    Q Q^\top \bfb = \sum_{i=1}^n \lambda_i \bfq_i \in V.
+\]
+Lembre da decomposição
+\[
+    \bfb = \bfb^{||V} + \bfb^{\perp V}
+\]
+e note que resta ver 
+\[
+    \bfb^{\perp V} = \bfb - Q Q^\top \bfb
+\]
+ortogonal a todo vetor de $V$. Escolha uma coluna qualquer $\bfq_j$ de $Q$. Assim,
+\begin{align*}
+    \bfq_j^\top (\bfb - Q Q^\top \bfb) 
+    &= \bfq_j^\top \left( \bfb -  \sum_{i=1}^n \lambda_i \bfq_i \right)\\
+    &= \bfq_j^\top \bfb - \bfq_j^\top \sum_{i=1}^n \lambda_i \bfq_i \\
+    &= \bfq_j^\top \bfb - \left[ \lambda_j (\bfq_j^\top \bfq_j) + \sum_{i=1, i \not = j}^n \lambda_i (\bfq_j^\top \bfq_i) \right].
+\end{align*}
+Use a ortonormalidade das colunas de $Q$ e veja
+\begin{align*}
+    \bfq_j^\top (\bfb - Q Q^\top \bfb) 
+    &= \bfq_j^\top \bfb - \lambda_j \\
+    &= \bfq_j^\top \bfb - \bfq_j^\top \bfb \\
+    &= \bfzero.
+\end{align*}
+Dado que os $\bfq_i$ geram $V$, podemos concluir
+\[
+    \bfb^{|| V} = Q Q^\top \bfb,
+\]
+como queríamos.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

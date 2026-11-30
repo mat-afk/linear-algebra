@@ -1,0 +1,160 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+\def\F{\mathcal{F}}
+\def\P{\mathcal{P}}
+
+\def\Span{\mathop{\rm Span}}
+\def\dim{\mathop{\rm dim}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+\newcommand\Rmlabel{\upshape({\itshape\Roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E109 \hfill
+\textbf{Data:} 29 de outubro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Seja $X$ um conjunto finito, e suponha que $\F \subset \P(X)$ é tal que $|F \cap F'|$ é par para quaisquer dois $F$ e $F'$ membros de $\F$, incluindo o caso em que $F = F'$. Vamos provar que
+\[
+    |\F| \le 2^{\lfloor |X| / 2 \rfloor}.
+\]
+Considere o espaço vetorial $GF(2)^X$, isto é, o espaço das funções de $X$ em $GF(2) = \{0, 1\}$. A cada conjunto $A \subset X$ associe seu vetor característico
+\[
+    \dsone_A(x) = \begin{cases}
+        1 & \text{se $x \in A$}, \\
+        0 & \text{se $x \not \in A$}.
+    \end{cases}
+\]
+Tome o produto interno
+\[
+    \langle \dsone_A, \dsone_B \rangle = \sum_{x \in X} \dsone_A(x) \dsone_B(x)
+\]
+para quaisquer $A, B \subset X$, e veja que $\dsone_A(x) \dsone_B(x) = 1$ se, e somente se, $x \in A \cap B$. É imediato notar que esse resultado também é verdadeiro para $A = B$, já que $A \cap B = A = B$. Os termos não nulos do somatório contam quantos elementos em comum $A$ e $B$ têm. Assim, como estamos em $GF(2)$, esse produto interno indica a paridade de $|A \cap B|$, em outras palavras,
+\[
+    \langle \dsone_A, \dsone_B \rangle = \begin{cases}
+        1 & \text{se $|A \cap B|$ é ímpar}, \\
+        0 & \text{se $|A \cap B|$ é par}.
+    \end{cases}
+\]
+Seja, então, o subespaço sugerido no enunciado
+\[
+    U = \Span \{ \dsone_F \in GF(2)^X : F \in \F \}.
+\]
+Por hipótese, sabemos que a interseção de quaisquer dois membros de $\F$ tem cardinalidade par. Isso que significa que
+\[
+    \langle \dsone_F, \dsone_{F'} \rangle = 0,
+\]
+isto é, os geradores de $U$ têm produtos internos nulos. Ademais, considere vetores $\bfu, \bfv \in U$ tais que
+\[
+    \bfu = \sum_{i} \alpha_i \dsone_{F_i} \qquad \text{e} \qquad \bfv = \sum_{j} \beta_j \dsone_{F'_j}
+\]
+Use a bilinearidade para concluir quaisquer dois vetores de $U$ são ortogonais entre si; algebricamente
+\begin{align*}
+    \langle \bfu, \bfv \rangle 
+    &= \left\langle \sum_{i} \alpha_i \dsone_{F_i}, \sum_{j} \beta_j \dsone_{F'_j} \right\rangle \\
+    &= \sum_i \sum_j \alpha_i \beta_j \langle \dsone_{F_i}, \dsone_{F'_j} \rangle \\
+    &= 0.
+\end{align*}
+Mais do que isso: lembre a definição de espaço aniquilador
+\[
+    U^o = \{ \bfv \in GF(2)^X : \langle \bfu, \bfv \rangle = 0 \text{ para todo $u \in U$} \} 
+\]
+e note que, na verdade,
+\[
+    U \subset U^o, \qquad \text{de forma que} \qquad \dim U \le \dim U^o.
+\]
+Agora, podemos usar o \textit{Annihilator Dimension Theorem} de Klein, que indica
+\[
+    \dim U + \dim U^o = \dim GF(2)^X \quad \implies \quad \dim U^o = \dim GF(2)^X - \dim U.
+\]
+Assim, como $\dim GF(2)^X = |X|$,
+\[
+    \dim U \le |X| - \dim U \quad \implies \quad \dim U \le \frac{|X|}{2}
+\]
+Aplicando o piso de ambos os lados, a desigualdade permanece e, como $\dim U$ é um inteiro, então
+\[
+    \dim U \le  \left\lfloor \frac{|X|}{2} \right\rfloor.
+\]
+Lembre que estamos em $GF(2)$, de modo que, se $\dim U = d$, o número de vetores distintos em $U$ é dado por $2^d$. Isso porque em cada combinação linear, cada um dos $d$ coeficientes podem ser zeros ou uns. Dessa forma, a desigualdade é mantida usando os membros anteriores como expoentes, já que são todos positivos. Temos
+\[
+    2^d \le 2^{\lfloor |X| / 2 \rfloor};
+\]
+todavia, sabemos que $\F$ é um subconjunto dos vetores de $U$, tal que $|\F| \le |U| = 2^d$. Então, podemos concluir
+\[
+    |\F| \le 2^{\lfloor |X| / 2 \rfloor}.
+\]
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

@@ -1,0 +1,156 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+
+\def\Span{\mathop{\rm Span}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+\newcommand\Rmlabel{\upshape({\itshape\Roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E70 \hfill
+\textbf{Data:} 29 de outubro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Sejam $V$ um espaçoo vetorial e $S$ um subconjunto de $V$. Considere as seguintes afirmações enunciadas no exercício.
+
+\begin{enumerate}[label=\rmlabel]
+  \item $S$ é uma base de $V$.
+  \item $S$ é um conjunto gerador \textit{minimal} de $V$, isto é, $\Span S=V$, mas, para todo $S'\subset S$ com $S'\neq S$, vale que $\Span S'\neq V$.
+  \item $S$ é um conjunto linearmente independente \textit{maximal} em $V$, isto é, $S$ é linearmente independente, mas, para todo $S'\subset V$ com $S\subset S'$ e $S\neq S'$, vale que $S'$ não é linearmente independente.
+  \item $S$ é um conjunto gerador de $V$ com a propriedade de \textit{representação única}, isto é, $\Span S=V$ e, para todo $\bfv\in V$, existe uma única combinação linear de elementos de $S$ que é igual a $\bfv$.
+\end{enumerate}
+
+Vamos provar que essas asserções são equivalentes entre si. Para isso, iremos construir uma cadeia de implicações que se inicia em $(i)$ e termina nela mesma, passando por todas as outras.
+
+\begin{enumerate}[label=\Rmlabel]
+    \item Assuma que $S$ é uma base. Queremos ver que $S$ gera $V$ e que nenhum subcojunto propriamente contido em $S$ gera $V$. A primeira é imediata pela definição de base; de fato,
+    \[
+        \Span S = V.
+    \]
+    Agora suponha, por absurdo, que exista um $S' \subset S$, com $S' \not = S$, que ainda gere $V$. Escolha um vetor $\bfu \in S \setminus S'$. Se $S'$ é gerador para $V$ e $\bfu \in V$, então existem vetores $\bfv_1, \dots, \bfv_n \in S'$ e escalares $\alpha_1, \dots, \alpha_n \in \FF$ tais que
+    \[
+        \bfu = \alpha_1\bfv_1 + \dots + \alpha_n\bfv_n.
+    \]
+    Lembre que $S$ é base e veja a contradição: $\bfu$ não pode ser escrito como combinação linear dos vetores $\bfv_i$ se são todos linearmente independentes, por definição. Logo, provamos $(i) \implies (ii)$.
+
+    \item Suponha que $S$ é um conjunto gerador minimal. Vamos mostrar que $S$ é linearmente independente e que não pode ser ampliado mantendo essa característica. Para a primeira parte, considere, por contrapositiva, que $S$ seja linearmente dependente. Então existem vetores $\bfv_1, \dots, \bfv_n \in S$ e escalares $\alpha_1, \dots, \alpha_n \in \FF$ não todos nulos tais que
+    \[
+        \alpha_1\bfv_1 + \dots + \alpha_n\bfv_n = \bfzero.
+    \]
+    Tome algum índice $k$ (por mera conveniência de escrita, que não seja nem o primeiro nem o n-ésimo) tal que o coeficiente $\alpha_k$ seja não nulo. Assim, podemos escrever
+    \[
+        \bfv_k = \frac{\alpha_1}{-\alpha_k} \bfv_1 + \dots + \frac{\alpha_n}{-\alpha_k} \bfv_n.
+    \]
+    Veja que $\bfv_k$ é dispensável para que $S$ gere $V$, já que pode ser obtido como combinação linear de outros, e portanto $S$ não é minimal. Logo, $S$ deve ser linearmente independente. Suponha, agora, 
+    \[
+        S' \subset V \quad \text{tal que} \quad S \subset S' \text{ e } S \not = S'
+    \]
+    Se $S$ gera $V$, então um vetor $\bfu \in S' \setminus S$ pode ser escrito como combinação linear dos elementos de $S$, o que implica que $S'$ não é linearmente independente. Demonstramos, pois, $(ii) \implies (iii)$.
+
+    \item Considere $S$ um conjunto linearmente independente maximal em $V$. Iremos provar, primeiro, que $S$ é gerador para $V$ e, depois, a propriedade de representação única. Veja que, supondo $\bfu \in V \setminus \Span S$, $\bfu$ não pode ser escrito como combinação linear dos vetores de $S$. No entanto, isso significa que
+    \[
+        S \cup \{\bfu\}
+    \]
+    é linearmente independente e, portanto, que $S$ não é maximal, o que é um absurdo. Agora, para mostrar a unicidade de representação, suponha que $\bfv \in V$ pode ser escrito como duas combinações lineares de $S$, isto é,
+    \[
+        \bfv = \alpha_1 \bfw_1 + \dots + \alpha_n \bfw_n \qquad \text{e} \qquad \bfv = \beta_1 \bfw_1 + \dots + \beta_n \bfw_n
+    \]
+    para escalares $\alpha_1, \dots, \alpha_n, \beta_1, \dots, \beta_n \in \FF$. Subtraindo as expressões, obtemos
+    \begin{align*}
+        \bfzero 
+        &= \alpha_1 \bfw_1 - \beta_1 \bfw_1 + \dots + \alpha_n \bfw_n - \beta_n \bfw_n \\
+        &= (\alpha_1 - \beta_1) \bfw_1 + \dots + (\alpha_n - \beta_n) \bfw_n.
+    \end{align*}
+    Dessa forma, a independência linear de $S$ impõe $\alpha_i - \beta_i = 0 \implies \alpha_i = \beta_i$ para todo $i = 1, \dots, n$. Assim, as duas represetações escolhidas, na verdade, são uma única. Portanto, concluímos $(iii) \implies (iv)$.
+
+    \item Admita que $S$ gera $V$ com a propriedade de representaão única. Vamos demonstrar que $S$ é base para $V$; em particular, que $S$ é um conjunto gerador para $V$ e que $S$ é linearmente independente. A primeira afirmativa é imediata pela hipótese: assumimos que
+    \[
+        \Span S = V.
+    \]
+    Agora, suponha por absurdo que $S$ seja linearmente dependente. Então, existe uma combinação linear nula não trivial de vetores em $S$, digamos
+    \[
+        \bfzero = \beta_1 \bfw_1 + \dots + \beta_n \bfw_n.
+    \]
+    Entretanto, o vetor nulo também possui a representação linear trivial
+    \[
+        \bfzero = 0 \bfw_1 + \dots + 0 \bfw_n.
+    \]
+    Como os escalares ($\beta_1, \dots, \beta_n$) não são todos nulos, essas duas representações são distintas, contradizendo a propriedade de representação única. Ela exige independência linear de $S$ e, portanto, $(iv) \implies (i)$.
+    \end{enumerate}
+
+Construímos um ciclo de implicações que nos permite concluir a equivalência das afirmações enunciadas.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

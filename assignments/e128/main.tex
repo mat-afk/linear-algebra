@@ -1,0 +1,190 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+\def\F{\mathcal{F}}
+\def\P{\mathcal{P}}
+
+\def\Span{\mathop{\rm Span}}
+\def\dim{\mathop{\rm dim}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+\def\bfx{\mathbf{x}}
+\def\bfy{\mathbf{y}}
+\def\bfp{\mathbf{p}}
+\def\bfq{\mathbf{q}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+\newcommand\Rmlabel{\upshape({\itshape\Roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E128 \hfill
+\textbf{Data:} 29 de outubro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Neste exercício trabalharemos em $\R^n$. Dados $\bfx = (x_1, \dots, x_n)$ e $\bfy = (y_1, \dots, y_n)$ em $\R^n$, definimos a distância $d(\bfx, \bfy)$ entre $\bfx$ e $\bfy$ como sendo
+\[
+    \sqrt{(\bfx - \bfy) \cdot (\bfx - \bfy)} = \sqrt{(x_1 - y_1)^2 + \dots + (x_n - y_n)^2}.
+\]
+Seja $\bfu = (u_1, \dots, u_n) \in \R^n$ um ``versor'', isto é, suponha que $u_1^2 + \dots + u_n^2 = 1$, e considere a reta
+\[
+    r_\bfu = \Span \{\bfu\} = \{\alpha \bfu : \alpha \in \R\}
+\]
+Fixe $\bfv \in \R^n$. Definimos uma projeção de $\bfv$ em $r_\bfu$ como sendo um elemento $\bfp*$ de $r_\bfu$ tal que distância $d(\bfp*, \bfv)$ é a menor possível, isto é,
+\[
+    d(\bfp^*, \bfv) = \min \{ d(\bfp, \bfv) : \bfp \in r_\bfu \}.
+\]
+Para provar que tal projeção $\bfp^*$ existe e é única, considere
+\[
+    \bfq = M \bfv,
+\]
+onde $M$ é a matriz $\bfu \bfu^\top$. Vamos provar os itens enunciados.
+
+\begin{enumerate}[label=\rmlabel]
+    \item Queremos demonstrar que $\bfq$ é um elemento de $r_bfu$. Se $M$ é a matriz $\bfu \bfu^\top$, então, pela associatividade,
+    \[
+        \bfq = (\bfu \bfu^\top) \bfv = \bfu (\bfu^\top \bfv).
+    \]
+    Chame $\alpha = \bfu^\top \bfv \in \R$ e veja que escrevemos $\bfq$ como o produto de um escalar por $\bfu$. Pela definição da reta, é fácil concluir $\bfq \in r_\bfu$.
+
+    \item Vamos mostrar que, para todo $\bfp \in r_\bfu$,
+    \[
+        d(\bfp, \bfv) \ge d(\bfq, \bfv),
+    \]
+    e que a igualdade vale se e só se $\bfp = \bfq$. Como as distâncias são sempre positivas, podemos elevar os dois lados ao quadrado sem alterar a desigualdade e subtrair o lado esquerdo dos dois membros, obtendo
+    \[
+        d^2(\bfp, \bfv) - d^2(\bfq, \bfv) \ge 0.
+    \]
+    Assim, aplicando a definição
+    \begin{align*}
+        d^2(\bfp, \bfv) - d^2(\bfq, \bfv) 
+        &= (\bfp - \bfv)^\top (\bfp - \bfv) - (\bfq - \bfv)^\top (\bfq - \bfv) \\
+        &= (\bfp^\top \bfp - 2 \bfp^\top\bfv + \bfv^\top \bfv) - (\bfq^\top \bfq - 2 \bfq^\top \bfv + \bfv^\top \bfv) \\
+        &= \bfp^\top \bfp - 2 (\bfp^\top + \bfq^\top) \bfv - \bfq^\top \bfq.
+    \end{align*}
+    Lembre $\bfp = \alpha \bfu$ para algum $\alpha \in \R$ e $\bfq = \beta \bfu$ para $\beta = \bfu^\top \bfv$.
+    \begin{align*}
+        d^2(\bfp, \bfv) - d^2(\bfq, \bfv) 
+        &= \bfp^\top \bfp - 2 (\bfp^\top + \bfq^\top) \bfv - \bfq^\top \bfq \\
+        &= \alpha^2 \bfu^\top \bfu - 2(\alpha + \beta) \bfu^\top \bfv - \beta^2 \bfu^\top \bfu \\
+        &= \alpha^2 \bfu^\top \bfu - 2 \beta (\alpha + \beta) - \beta^2 \bfu^\top \bfu
+    \end{align*}
+    Sabemos que $\bfu$ é um versor, de forma que $\bfu^\top \bfu = 1$. Logo,
+    \begin{align*}
+        d^2(\bfp, \bfv) - d^2(\bfq, \bfv) 
+        &= \alpha^2 - 2 \alpha \beta + 2 \beta^2 - \beta^2 \\
+        &= \alpha^2 - 2 \alpha \beta + \beta^2 \\
+        &= (\alpha - \beta)^2.
+    \end{align*}
+    O escalar $\gamma = \alpha - \beta$ é um número real, e sabemos que o quadrado de qualquer número real é maior ou igual a zero, isto é,
+    \[
+        \gamma^2 \ge 0.
+    \]
+    Mais do que isso: observe que o quadrado de um número real é zero se e só se esse número é zero. Isso significa que
+    \[
+        \gamma^2 = 0 \iff \gamma = 0 \iff \alpha - \beta = 0 \iff \alpha = \beta.
+    \]
+    Veja que a igualdade vale se somente se $\alpha = \beta$ e, portanto, se $\bfp = \bfq$.
+
+    \item Queremos concluir que a projeção $\bfp^*$ de $\bfv$ em $r_\bfu$ é única, e que tal projeção é $\bfq$. Vimos no item que $(i)$ que $\bfq$ pertence à reta $r_\bfu$. Além disso, note por $(ii)$ que nenhum ponto $\bfp$ dista menos de $\bfv$ do que $\bfq$, e que a igualdade só ocorre quando $\bfp = \bfq$. Portanto, veja $\bfq$ como o único ponto de distância mínima de $\bfv$ e, então, por definição, $\bfp^* = \bfq$.
+
+    \item Vamos provar que a função $\pi: \R^n \to r_\bfu$ que leva $\bfv \in \R^n$ na sua projeção $\bfp^*$ é uma função linear. Vimos no item $(iii)$ que a projeção $\bfp^*$ de $\bfv$ é $\bfq = M \bfv$. Então,
+    \[
+        \pi (\bfv) = M \bfv.
+    \]
+    Precisamos provar a aditividade $(I)$ e a homogeneidade $(II)$ de $\pi$ para ver que ela é uma função linear.
+    \begin{enumerate}[label=\Rmlabel]
+        \item Sejam $\bfx, \bfy \in \R^n$. Use a distributiva para obter
+        \[
+            \pi (\bfx + \bfy) = M (\bfx + \bfy) = M \bfx + M \bfy = \pi(\bfx) + \pi(\bfy).
+        \]
+
+        \item Sejam $\bfx \in \R^n$ e $\lambda \in \R$. Use novamente a distributividade para ver que
+        \[
+            \pi (\lambda \bfx) = M (\lambda \bfx) = \lambda M \bfx = \lambda \pi(\bfx).
+        \]
+    \end{enumerate}
+    Concluímos que $\pi$ é uma função linear.
+
+    \item Agora, iremos provar que a projeção de um ponto da reta sobre a mesma reta é o próprio ponto, isto é,
+    \[
+        \pi(\bfx) = \bfx, \qquad \text{para todo } \bfx \in r_\bfu.
+    \]
+    Lembre que um ponto $\bfx$ da reta é da forma $\alpha \bfu$ para algum $\alpha \in \R$ e que $M = \bfu \bfu^\top$. Assim, use a associatividade e recorde que $\bfu$ é versor, ou seja, que $\bfu^\top \bfu = 1$, para ver 
+    \[
+        \pi(\bfx) = M \bfx = \bfu \bfu^\top (\alpha \bfu) = \alpha \bfu (\bfu^\top \bfu) = \alpha \bfu = \bfx.
+    \]
+\end{enumerate}
+
+Provamos, então, toda a enumeração acima.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

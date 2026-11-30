@@ -1,0 +1,248 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E59 \hfill
+\textbf{Data:} 22 de setembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Vamos considerar, como enunciado pelo exercício, um grafo $G = (V, E)$, cujo espaço dos cociclos é definido por
+\[
+    \C^{\perp} = \{B \subset E : \dsone_B^{\top} \dsone_C = 0 \text{ para todo ciclo $C$ de $G$} \}.
+\]
+
+Seguem as resoluções dos itens propostos.
+
+\begin{enumerate}[label=\rmlabel]
+    \item Queremos provar que $\C^{\perp}$ é um subespaço vetorial de $GF(2)^E$. É fácil ver que $\C^{\perp} \subset GF(2)^E$, já que estamos identificando $B \in \C^\perp$ como o vetor característico de $B$ em relação às arestas de $G$ sobre $GF(2)$. Agora, vamos verificar as propriedades de espaços vetoriais.
+    \begin{enumerate}
+        \item[(V1)] Sejam $A, B \in \C^\perp$ e tome algum ciclo $C$ de $G$. Considere 
+        \[
+            D \subset E \quad \text{tal que} \quad \dsone_D = \dsone_A + \dsone_B.
+        \]
+        Então, usando as propriedades da transposta,
+        \[
+            \dsone_D^\top \dsone_C = (\dsone_A + \dsone_B)^\top \dsone_C = (\dsone_A^\top + \dsone_B^\top) \dsone_C = \dsone_A^\top \dsone_C + \dsone_B^\top \dsone_C.
+        \]
+        Aplique as hipóteses e veja
+        \[
+            \dsone_A^\top \dsone_C + \dsone_B^\top \dsone_C = 0.
+        \]
+        Portanto, $D \in \C^\perp$.
+
+        \item[(V2)] Sejam $B \in \C^\perp$ e $\beta \in GF(2)$ e tome algum ciclo $C$ de $G$. Considere 
+        \[
+            D \subset E \quad \text{tal que} \quad \dsone_D = \beta \dsone_B.
+        \]
+        Veja que, para $\beta = 0$, temos
+        \[
+            \dsone_D^\top \dsone_C = (0 \dsone_B)^\top \dsone_C = \bfzero^\top \dsone_C = 0,
+        \]
+        e, para $\beta = 1$,
+        \[
+            \dsone_D^\top \dsone_C = (1 \dsone_B)^\top \dsone_C = \dsone_B^\top \dsone_C = 0.
+        \]
+        Portanto, $D \in \C^\perp$.
+
+        \item[(V3)] Tome algum ciclo $C$ de $G$ e seja
+        \[
+            D \subset E \quad \text{tal que} \quad \dsone_D = \bfzero.
+        \]
+        É fácil ver que
+        \[
+            \dsone_D^\top \dsone_C = \bfzero^\top \dsone_C = 0.
+        \]
+        Portanto, $D \in \C^\perp$.
+    \end{enumerate}
+    Assim, concluímos que, de fato, $\C^{\perp}$ é um subespaço vetorial de $GF(2)^E$.
+
+    \item Definindo, para qualquer $U \subset V$,
+    \[
+        B_U = \{e \in E :  \text{$e$ tem uma ponta em $U$ e outra em $V \setminus U$}\},
+    \]
+    vamos mostrar que $B_U$ é um cociclo de $G$. Em outras palavras, queremos observar que $B_U \in \C^\perp$, isto é,
+    \[
+        \dsone_{B_U}^\top \dsone_C = 0
+    \]
+    para todo ciclo $C$ de $G$. Considere um ciclo $C = \{v_1, v_2, \dots, v_k, v_1\}$ e defina
+    \[
+        \dsone_U(v) = \begin{cases}
+            1 & \text{se $v \in U$} \\
+            0 & \text{se $v \not \in U$}
+        \end{cases}
+    \]
+    Observe que a aresta $e_i = \{v_i, v_{i + 1}\}$ pertence a $B_U$ quando um de seus vértices está em $U$ e o outro está em $V \setminus U$, o que significa que
+    \[
+        \dsone_{B_U} (e_i) = \dsone_U (v_i) + \dsone_U (v_{i+1}).
+    \]
+    Assim,
+    \[
+        \dsone_{B_U}^\top \dsone_C = \sum_{i = 1}^{k} \dsone_{B_U}(e_i) = \sum_{i = 1}^{k} \dsone_U(v_i) + \dsone_U(v_{i+1}),
+    \]
+    em que $v_{k+1} = v_1$. Tomando $x_i = \dsone_U (v_i)$, temos
+    \begin{align*}
+        \dsone_{B_U}^\top \dsone_C 
+            &= (x_1 + x_2) + (x_2 + x_3) + \dots + (x_{k-1} + x_k) + (x_k + x_1) \\
+            &= (x_1 + x_1) + (x_2 + x_2) + \dots + (x_{k-1} + x_{k-1}) + (x_k + x_k).
+    \end{align*}
+    Veja que $x_i + x_i = 0$ para qualquer $i$ e, portanto, concluímos
+    \[
+        \dsone_{B_U}^\top \dsone_C = 0.
+    \]
+    Em outras palavras, todo corte definido por $U$ é um cociclo de $G$.
+
+    \item Demonstraremos que, para $U, W \subset V$,
+    \[
+        B_U \bigtriangleup B_W = B_{U \bigtriangleup W}
+    \]
+    Aqui, vamos fazer um procedimento parecido ao item anterior: defina, para $Z \subset V$ e $e = \{x, y\} \in E$ genéricos,
+    \[
+        \dsone_Z(v) = \begin{cases}
+            1 & \text{se $v \in Z$} \\
+            0 & \text{se $v \not \in Z$}
+        \end{cases},
+        \qquad
+        \dsone_{B_Z}(e) = \dsone_Z(x) + \dsone_Z(y).
+    \]
+    e note que a aresta $e$ pertence a $B_U \bigtriangleup B_W$ quando ou $e$ cruza $U$ ou $e$ cruza $W$. Logo,
+    \begin{align*}
+        \dsone_{B_U \bigtriangleup B_W}(e)
+        &= \dsone_{B_U}(e) + \dsone_{B_W}(e) \\
+        &= [\dsone_U(x) + \dsone_U(y)] + [\dsone_W(x) + \dsone_W(y)].
+    \end{align*}
+    Pela comutatividade da soma,
+    \begin{align*}
+        \dsone_{B_U \bigtriangleup B_W}(e)
+        &= [\dsone_U(x) + \dsone_W(x)] + [\dsone_U(y) + \dsone_W(y)] \\
+        &= \dsone_{U \bigtriangleup W}(x) + \dsone_{U \bigtriangleup W}(y)
+    \end{align*}
+    Aplicando, enfim, a definição, vemos
+    \[
+        \dsone_{B_U \bigtriangleup B_W}(e) = \dsone_{B_{U \bigtriangleup W}}(e),
+    \]
+    isto é, $B_U \bigtriangleup B_W = B_{U \bigtriangleup W}$.
+
+    \item Vamos provar que o conjunto dos cortes de $G$
+    \[
+        \B = \{B_U : U \subset V\}
+    \]
+    é tal que $\B \subset \C^\perp$ e $\B$ é subespaço vetorial de $GF(2)^E$. É fácil observar que $\B \subset \C^\perp$, já que provamos no item (\textit{ii}) que $B_U \in \C^\perp$ para qualquer $U \subset V$. Resta verificar as propriedades de espaços vetoriais.
+
+    \begin{enumerate}
+        \item[(V1)] Suponha $U, W \subset V$, com $B_U, B_W \in \B$. Assim, como vimos em (\textit{iii}),
+        \[
+            \dsone_{B_U} + \dsone_{B_W} = \dsone_{B_U \bigtriangleup B_W} = \dsone_{B_{U \bigtriangleup W}}.
+        \]
+        Tome $Z = U \bigtriangleup W$ e conclua $B_Z \in \B$.
+        
+        \item[(V2)] Sejam $U \subset V$, com $B_U \in \B$, e um escalar $\beta \in GF(2)$. Suponha
+        \[
+            W \subset V \quad \text{tal que} \quad \dsone_{B_W} = \beta \dsone_{B_U}.
+        \]
+        Para $\beta = 0$,
+        \[
+            \dsone_{B_W} = 0 \dsone_{B_U} = \bfzero,
+        \]
+        bastando que $W = \varnothing$. Já com $\beta = 1$, temos
+        \[
+            \dsone_{B_W} = 1 \dsone_{B_U} = \dsone_{B_U},
+        \]
+        o que impõe $W = U$. Em ambos os casos, concluímos $B_W \in \B$.
+        
+        \item[(V3)] Considere
+        \[
+            U \subset V \quad \text{tal que} \quad \dsone_{B_U} = \bfzero.
+        \]
+        Não é difícil ver que basta $U = \varnothing$ para que $B_U \in \B$.
+    \end{enumerate}
+    Portanto, $\B$ é, de fato, subespaço vetorial de $GF(2)^E$
+
+    \item Supondo $G$ conexo, vamos buscar um conjunto linearmente independente de $|V| - 1$ elementos de $\B$. Considere uma árvore geradora $T = (V, F)$ de $G$. Se removermos uma aresta $e \in F$, dividimos $T$, que era geradora, em duas componentes conexas, digamos $U_e$ e $V \setminus U_e$. Então, $e$ determina naturalmente um corte $B_{U_e}$, tal que
+    \[
+        \U = \{B_{U_e} : e \in F\}
+    \]
+    é um candidato ao conjunto que estamos procurando, pois sabemos que o conjunto de arestas $F$ tem cadinalidade $|V| - 1$. Resta mostrar que $\U$ é linearmente independente. Vamos supor uma combinação linear nula dos cortes que construímos, isto é,
+    \[
+        \sum_{e \in F} \lambda_e \dsone_{B_{U_e}} = 0, \qquad \lambda_e \in GF(2)
+    \]
+    Escolha, por absurdo, uma aresta $e_i$ de forma que $\lambda_{e_i} = 1$. Como, por hipótese, a combinação linear é nula, deve haver alguma outra aresta $e_j \not = e_i$ que satisfaça $e_i \in B_{U_{e_j}}$. Mas sabemos que $e_j$ determina um corte, de modo que as pontas de $e_i = \{x, y\}$ devem estar na mesma componente conexa. Assim,
+    \[
+        x, y \in U_e \qquad \text{ou} \qquad x, y \in V \setminus U_e,
+    \]
+    o que contradiz, por definição, $e_i \in B_{U_{e_j}}$. Logo, a combinação linear dos cortes só é nula se $\lambda_e$ for nulo para todo $e \in F$. O conjunto $\U$ que construímos é, portanto, linearmente independente.
+\end{enumerate}
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

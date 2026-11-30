@@ -1,0 +1,159 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+\def\F{\mathcal{F}}
+\def\P{\mathcal{P}}
+
+
+\def\Span{\mathop{\rm Span}}
+\def\dim{\mathop{\rm dim}}
+\def\Grow{\mathop{\rm Grow}}
+\def\Shrink{\mathop{\rm Shrink}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+\def\bfx{\mathbf{x}}
+\def\bfy{\mathbf{y}}
+\def\bfp{\mathbf{p}}
+\def\bfq{\mathbf{q}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+\newcommand\Rmlabel{\upshape({\itshape\Roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E77 \hfill
+\textbf{Data:} 29 de outubro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Sejam dados $\bfv_1, \dots, \bfv_n \in \FF^D$. Suponha que executamos $\Grow(V)$, onde $V = \Span\{ \bfv_i : 1 \le i \le n\}$, considerando os $\bfv_i$ na ordem dada. Mais precisamente, suponha que inicialmente fazemos $S \leftarrow \emptyset$ e que, para $i = 1, \dots, n$, se $\bfv_i \notin \Span S$, fazemos
+\[
+    S \leftarrow S \cup \{\bfv_i\}.
+\]
+Seja $S_0$ o conjunto devolvido por tal execução de $\Grow$. Considere agora a execução de $\Shrink(V)$, em que os $\bfv_i$ são processados em ordem reversa. Mais precisamente, suponha que inicialmente fazemos $S \leftarrow \{\bfv_i : 1 \le i \le n\}$ e que, para $i = n, \dots , 1$, se $\Span (S \setminus \{\bfv_i\}) = \Span S$ fazemos
+\[
+    S \leftarrow S \setminus \{\bfv_i\}.
+\]
+Seja $S_1$ o conjunto devolvido por tal execução de $\Shrink$. Queremos provar que
+\[
+    S_0 = S_1.
+\]
+Em outras palavras, vamos demonstrar, por indução reversa em $m$, que
+\[
+    \{ \bfv_i : m \le i \le n \} \cap S_0 = \{ \bfv_i : m \le i \le n \} \cap S_1,
+\]
+particularmente quando $m = 1$. Note que para $m = n + 1$, temos
+\[
+    \{ \bfv_i : n + 1 \le i \le n \} = \varnothing
+\]
+e, portanto, a igualdade é imediata. Fixe $m \le n$ e suponha que o resultado vale para $m + 1$. Observe que os vetores de índices maiores que $m$ já estão tratados pela hipótese de indução: basta descobrir se $\bfv_m$ pertence a $S_0$ se e somente se pertence a $S_1$. Vamos dividir em dois casos.
+
+\begin{enumerate}[label=\rmlabel]
+    \item Se $\bfv_m \in \Span \{\bfv_1, \dots, \bfv_{m-1}\}$, então $\Grow$ descarta $\bfv_m$. Por outro lado, em $\Shrink$, $\bfv_m$ é removido de $S$ se
+    \[
+        \bfv_m \in \Span (S \setminus \{\bfv_m\}).
+    \]
+    Sabemos que $S$ contém os vetores $\bfv_1, \dots, \bfv_{m-1}$, já que os índices são processados em ordem reversa, e que $\bfv_m$ é gerado exatamente por esses vetores. Então, $\bfv_m$ é, de fato, removido e, portanto, não pertence nem a $S_0$ e nem a $S_1$.
+
+    \item Se $\bfv_m \notin \Span \{\bfv_1, \dots, \bfv_{m-1}\}$, então $\Grow$ adiciona $\bfv_m$ a $S_0$. Agora, em $\Shrink$, considere índices $i \le m$ e $j > m$. Como o algoritmo processa $S$ em ordem reversa, os vetores $\bfv_i$ ainda estão em $S$. No entanto, apenas alguns $\bfv_j$ sobreviveram -- exatamente aqueles em $S_0$ --, de forma que podemos escrever
+    \[
+        S \setminus \{\bfv_m\} = \{\bfv_i : i < m\} \cup \{ \bfv_j \in S_0 : j > m\}.
+    \]
+    Suponha, por contradição, que $\bfv_m \in \Span(S \setminus \{\bfv_m\})$. Então, existem escalares $\alpha_i, \beta_j \in \FF$ tais que
+    \[
+        \bfv_m = \sum_{i < m} \alpha_i \bfv_i + \sum_{j > m} \beta_j \bfv_j \dsone_{S_0} (\bfv_j)
+    \]
+    Se todos os $\beta_j$ fossem nulos, então $\bfv_m$ poderia ser gerado por $\bfv_1, \dots, \bfv_{m-1}$, o que é um absurdo em relação à hipótese $(ii)$. Suponha nem todos $\beta_j$ nulos e escolha $k$ o maior índice $j > m$ tal que $\beta_k$ é não nulo, isto é,
+    \[
+        k = \max \{j > m : \beta_j \not = 0\}.
+    \]
+    Assim, podemos escrever
+    \[
+        \bfv_m = \left( \sum_{i < m} \alpha_i \bfv_i \right) + \left( \sum_{m < j < k} \beta_j \bfv_j \dsone_{S_0} (\bfv_j) \right) + \beta_k \bfv_k,
+    \]
+    uma vez que todos os índices maiores que $k$ são, por escolha, nulos. Então,
+    \[
+        \bfv_k = \frac{1}{\beta_k} \left[ \bfv_m - \left( \sum_{i < m} \alpha_i \bfv_i \right) - \left( \sum_{m < j < k} \beta_j \bfv_j \dsone_{S_0} (\bfv_j) \right) \right],
+    \]
+    o que é um absurdo, dado que $\bfv_k \in S_0$ e um vetor só é adicionado por $\Grow$ se ele não está no $\Span$ daqueles selecionados anteriormente. Podemos concluir que $\bfv_m$ não é removido de $S$ e que, portanto, $\bfv_m$ está tanto em $S_0$ quanto em $S_1$.
+    
+\end{enumerate}
+
+Veja, por $(i)$ e $(ii)$, que
+\[
+    \bfv_m \in S_0 \qquad \iff \qquad \bfv_m \in S_1.
+\]
+Isso demonstra a proposição que queríamos provar, em particular, para $m = 1$:
+\[
+    \{ \bfv_i : 1 \le i \le n \} \cap S_0 = \{ \bfv_i : 1 \le i \le n \} \cap S_1.
+\]
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:

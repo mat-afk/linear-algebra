@@ -1,0 +1,174 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{setspace}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{fullpage}
+
+\setlist[enumerate]{
+    topsep=0.5em,
+    itemsep=0.5em,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\def\FF{\mathop{\hbox{\raise.03ex\hbox{${\mathbb F}$}}}\nolimits}
+\def\R{\mathbb{R}}
+\def\C{\mathcal{C}}
+\def\B{\mathcal{B}}
+\def\U{\mathcal{U}}
+
+\def\bfalpha{{\boldsymbol\alpha}}
+\def\bfbeta{{\boldsymbol\beta}}
+\def\bfgamma{{\boldsymbol\gamma}}
+
+\def\bfzero{\mathbf{0}}
+\def\bfa{\mathbf{a}}
+\def\bfv{\mathbf{v}}
+\def\bfu{\mathbf{u}}
+\def\bfw{\mathbf{w}}
+\def\bff{\mathbf{f}}
+\def\bfg{\mathbf{g}}
+
+\newcommand{\dsone}{\mathds{1}}
+\newcommand\rmlabel{\upshape({\itshape\roman*\,\/})}
+
+\def\Assin#1{\noindent\textit{Assinatura}\strut\\%:\\
+\framebox[\textwidth]{\phantom{\vrule height#1}}}
+
+\begin{document}
+\parindent=0pt
+
+\title{\textsl{MAT0122 Álgebra Linear I}\\\vspace{3\jot}
+  Folha de solução}
+\author[MAT0122 Folha de solução]{}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{plain}
+\onehalfspace
+
+\textbf{Nome:} Mateus Cruzatto Ramos \hfill
+\textbf{Número USP:} 17829638 \null
+
+\medskip
+\Assin{1cm}
+
+\medskip \textit{Sua assinatura atesta a autenticidade e
+  originalidade de seu trabalho e que você se compromete a seguir o
+  código de ética da USP em suas atividades acadêmicas, incluindo esta
+  atividade.}
+
+\medskip
+\textbf{Exercício:} E66 \hfill
+\textbf{Data:} 22 de setembro de 2026 \null
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\medskip
+\noindent\textbf{SOLUÇÃO}
+
+Fixe um inteiro $n \ge 3$ e seja $R = \{1, \dots, n\}$. Vamos considerar, como enunciado pelo exercício,
+\[
+    \bff_i = \dsone_{\{i, i+1\}} \in \FF^R \qquad \text{e} \qquad \bff_n = \dsone_{\{1, n\}} \in \FF^R,
+\]
+para todo $1 \le i < n$. Seguem as resoluções dos itens propostos.
+
+\begin{enumerate}[label=\rmlabel]
+    \item Vamos demonstrar que, sobre $GF(2)$, os vetores $\bff_i$ são linearmente dependentes. Considere a seguinte combinação linear nula
+    \[
+        \sum_{i \in R} \bff_i = \bfg.
+    \]
+    Tome uma coordenada $j \in R$ genérica. Sabemos que
+    \[
+        \bff_j(j) = 1 \qquad \text{e} \qquad \bff_{j-1}(j) = 1
+    \]
+    para todo $2 \le j \le n$ e que
+    \[
+        \bff_1(1) = 1 \qquad \text{e} \qquad \bff_n(1) = 1
+    \]
+    para $j = 1$. Portanto,
+    \[
+        \bfg(j) = 0
+    \]
+    para qualquer $j$. Logo, a combinação linear é nula, isto é, $\bfg = \bfzero$. Dado que ela é não trivial, pois nem todos os coeficientes são nulos, então os vetores $\bff_i$ são, de fato, linearmente dependentes.
+
+    \item Agora, supondo que $n$ seja par, queremos provar que os vetores $\bff_i$ são linearmente dependentes sobre $\R$. Em outras palavras, vamos construir
+    \[
+        \sum_{i \in R} \alpha_i \bff_i = \bfzero
+    \]
+    tal que nem todo $\alpha_i$ seja nulo. Escolha $1 < j \le n$ e veja que $\bff_j(j) = 1$ e $\bff_{j-1}(j) = 1$. Portanto,
+    \[
+        \alpha_j + \alpha_{j-1} = 0 \implies \alpha_j = -\alpha_{j-1}.
+    \]
+    Para $j = 1$, temos $\bff_1(1) = 1$ e $\bff_{n}(1) = 1$. Então,
+    \[
+        \alpha_1 + \alpha_n = 0 \implies \alpha_1 = -\alpha_n.
+    \]
+    O fato de $n$ ser par garante que qualquer par de coeficientes com índices consecutivos serão opostos um do outro sem impor $\alpha_1 = 0$. Logo, basta tomar qualquer $\alpha_1 \in \R$ para verificar uma combinação linear não trivial nula dos vetores $\bff_i$.
+
+    \item Enfim, vamos verificar se vale a contrapositiva do item (\textit{ii}): se $n$ é ímpar, então os vetores $\bff_i$ são linearmente independentes sobre $\R$. Vamos chamar de $A_n$ a matriz cujas colunas são os vetores $\bff_i$, isto é,
+    \[
+        A_n = \begin{pmatrix}
+            \bff_1 \mid \bff_2 \mid \dots \mid \bff_n
+        \end{pmatrix}.
+    \]
+    Agora, considere uma matriz $B_n$ tal que suas linhas são os vetores
+    \[
+        \bfg_i (j) = \begin{cases}
+            (-1)^{i - j} & \text{se $i \ge j$} \\
+            -(-1)^{j - 1} & \text{se $j > i$}
+        \end{cases}
+        \qquad
+        \text{e, pois,}
+        \qquad
+        B_n = \begin{pmatrix}
+            \bfg_1 \\
+            \bfg_2 \\
+            \vdots \\
+            \bfg_n
+        \end{pmatrix}.
+    \]
+    Note que fixando $i$, temos que
+    \[
+        \bfg_i(i) = (-1)^{i - i} = 1 \qquad \text{e} \qquad \bfg_i(i+1) = -(-1)^{(i+1)-i} = 1,
+    \]
+    com $\bfg_i(j)$ alternando entre $1$ e $-1$ para qualquer outro $j$. Também sabemos, por definição, que
+    \[
+        \bff_i(i) = 1, \qquad \bff_i(i+1) = 1 \qquad \text{e} \qquad \bff_i(j) = 0 \quad \text{para qualquer outro $j$}.
+    \]
+    Logo, não é difícil ver, para um $n$ ímpar,
+    \[
+        \bfg_i \bff_j = \begin{cases}
+            2 & \text{se $i = j$} \\
+            0 & \text{se $i \not = j$}
+        \end{cases},
+        \qquad \text{tal que} \qquad
+        B_n A_n = 2 I_n.
+    \]
+    Suponha, agora, escolha um vetor $\bfalpha = (\alpha_1, \alpha_2, \dots, \alpha_n)$ que satisfaça
+    \[
+        \sum_{i \in R} \alpha_i \bff_i = A_n \bfalpha = \bfzero.
+    \]
+    Multiplique $B_n$ de ambos os lados e veja, aplicando a identidade $B_n A_n = 2 I_n$,
+    \[
+        B_n A_n \bfalpha = \bfzero \implies 2 I_n \bfalpha = \bfzero \implies 2 \bfalpha = \bfzero \implies \bfalpha = \bfzero.
+    \]
+    Isso significa que a única combinação linear nula dos vetores $\bff_i$ é a que os coeficientes $\alpha_i$ são todos nulos. Podemos concluir, então, a independência linear desses vetores.
+    
+\end{enumerate}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% eval: (auto-fill-mode t)
+%%% eval: (LaTeX-math-mode t)
+%%% eval: (flyspell-mode t)
+%%% TeX-master: t
+%%% End:
