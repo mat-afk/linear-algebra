@@ -1,8 +1,8 @@
-# Linear Algebra I — MAT0122
+# Linear Algebra I
 
-This repository collects written solutions and computational experiments for **MAT0122 — Linear Algebra I**, taught at the Institute of Mathematics, Statistics and Computer Science (IME) of the University of São Paulo (USP).
+This repository collects written solutions and computational experiments for Linear Algebra I (MAT0122), taught at the Institute of Mathematics, Statistics and Computer Science (IME) of the University of São Paulo (USP).
 
-Its purpose is to connect rigorous mathematical arguments with concrete implementations. The assignments range from proofs about vector spaces, bases, orthogonality, and least squares to computer-science applications such as **Lights Out**, graph cuts, and Hamming error-correcting codes. Each assignment directory contains an English README summarizing the problem and its solution; the full solution reports are written in Portuguese.
+Its purpose is to connect rigorous mathematical arguments with concrete implementations. The assignments range from proofs about vector spaces, bases, orthogonality, and least squares to computer-science applications such as Lights Out, graph cuts, and Hamming error-correcting codes. Each assignment directory contains an English README summarizing the problem and its solution; the full solution reports are written in Portuguese.
 
 ## Course overview
 
@@ -14,7 +14,7 @@ MAT0122 is a semester-long, 60-hour course whose official goal is to introduce r
 4. **Inner-product spaces:** inner products, norms, orthogonality, Gram–Schmidt orthogonalization, orthogonal complements, and projections.
 5. **Eigenvalues and eigenvectors.**
 
-The referenced course offering also develops computational applications and works over both the real numbers and **GF(2)**, with occasional use of complex numbers and other finite fields. This perspective motivates the mixture of proofs and Python code in this repository.
+The referenced course offering also develops computational applications and works over both the real numbers and GF(2), with occasional use of complex numbers and other finite fields. This perspective motivates the mixture of proofs and Python code in this repository.
 
 The main textbook is Philip N. Klein's [*Coding the Matrix: Linear Algebra through Computer Science Applications*](https://codingthematrix.com/) (Newtonian Press, 2013), which presents linear algebra through computer-science applications.
 
